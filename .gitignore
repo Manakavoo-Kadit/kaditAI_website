@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js / Build outputs
+.next/
+frontend/.next/
+out/
+frontend/out/
+build/
+dist/
+
+# Environment / Secrets
+.env
+.env.*
+!.env.example
+
+# Debug / Logs / Testing
+*.log
+npm-debug.log*
+playwright-report/
+test-results/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
