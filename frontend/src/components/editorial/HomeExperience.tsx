@@ -22,8 +22,17 @@ import {
   KnowledgeMotionDemo,
 } from "@/components/demos/AutomatedShowcases";
 import { CaseStudyThumb } from "@/components/case-studies/CaseStudyVisual";
+import { AmbientCrystal } from "@/components/visual/AmbientCrystal";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BRAND, ENTRY_COPY } from "@/content/site-data";
+
+const FOCUS_AREAS = [
+  { label: "Operations", href: "/applications#coordinate-repetitive-workflows" },
+  { label: "Knowledge & Docs", href: "/applications#make-knowledge-accessible" },
+  { label: "Customer Care", href: "/applications#improve-customer-interactions" },
+  { label: "Finance Review", href: "/applications#simplify-document-work" },
+  { label: "Decision Clarity", href: "/applications#make-data-understandable" },
+];
 
 const RHYTHM = [
   {
@@ -275,10 +284,34 @@ export function HomeExperience() {
           </div>
         </section>
 
-        {/* 5. Human Rhythm — How We Work */}
+        {/* 5. Serene Ambient Crystal Interlude — Mind-relieving stillness */}
         <section
           data-surface="light"
-          className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 md:py-32 lg:px-14"
+          className="relative mx-auto flex max-w-[1440px] flex-col items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-14 lg:py-28"
+        >
+          <AmbientCrystal variant="ripple" tone="light" className="h-44 w-44 sm:h-52 sm:w-52" />
+          <BreathReveal className="mt-8 space-y-3">
+            <p className="mx-auto max-w-[34ch] text-[clamp(1.5rem,3vw,2.4rem)] font-normal leading-snug tracking-[-0.025em] text-[#141518]">
+              Calm systems create space for clearer human decisions.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-4 text-xs text-[#585d66]">
+              {FOCUS_AREAS.map((area) => (
+                <Link
+                  key={area.label}
+                  href={area.href}
+                  className="transition-colors hover:text-[#35596e]"
+                >
+                  {area.label}
+                </Link>
+              ))}
+            </div>
+          </BreathReveal>
+        </section>
+
+        {/* 6. Human Rhythm — How We Work */}
+        <section
+          data-surface="light"
+          className="mx-auto max-w-[1440px] border-t border-black/10 px-5 py-24 sm:px-8 md:py-32 lg:px-14"
         >
           <BreathReveal className="max-w-[640px] space-y-4">
             <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-normal leading-[1.06] tracking-[-0.03em]">

@@ -286,9 +286,20 @@ export function PossibilitiesMonograph() {
                     <h2 className="mt-2 text-2xl font-normal tracking-[-0.025em] text-[#141518]">
                       {item.title}
                     </h2>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4c5158]">
-                      {extra?.outcomeLine ?? item.description}
-                    </p>
+
+                    {/* Problem -> Solution micro-story */}
+                    {extra?.problem && extra?.solution && (
+                      <div className="mt-4 space-y-2.5 border-l-2 border-[#35596e]/25 pl-3.5 text-xs leading-relaxed">
+                        <p className="text-[#686d75]">
+                          <span className="font-medium text-[#141518]">Problem: </span>
+                          {extra.problem}
+                        </p>
+                        <p className="text-[#35596e]">
+                          <span className="font-medium text-[#141518]">Solution: </span>
+                          {extra.solution}
+                        </p>
+                      </div>
+                    )}
 
                     {extra?.examples && (
                       <ul className="mt-5 space-y-1.5 border-t border-black/[0.07] pt-4 text-xs text-[#4c5158]">
@@ -302,13 +313,13 @@ export function PossibilitiesMonograph() {
                     )}
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-black/[0.07] pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.07] pt-4">
                     {extra?.relatedCaseSlug ? (
                       <Link
                         href={`/case-studies/${extra.relatedCaseSlug}`}
                         className="inline-flex items-center gap-1.5 text-xs font-medium text-[#35596e] transition-colors hover:text-[#141518]"
                       >
-                        Read study blueprint
+                        Study blueprint
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                       </Link>
                     ) : (
@@ -317,14 +328,24 @@ export function PossibilitiesMonograph() {
                       </span>
                     )}
 
-                    {item.relatedDemoId && (
-                      <Link
-                        href="/experience"
-                        className="text-xs text-[#686d75] transition-colors hover:text-[#141518]"
-                      >
-                        Watch demo
-                      </Link>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {extra?.relatedAppAnchor && (
+                        <Link
+                          href={`/applications#${extra.relatedAppAnchor}`}
+                          className="text-xs text-[#686d75] transition-colors hover:text-[#141518]"
+                        >
+                          Scenario
+                        </Link>
+                      )}
+                      {item.relatedDemoId && (
+                        <Link
+                          href={`/experience#${item.relatedDemoId}`}
+                          className="text-xs font-medium text-[#141518] transition-colors hover:text-[#35596e]"
+                        >
+                          Watch demo
+                        </Link>
+                      )}
+                    </div>
                   </div>
                 </PointerSheenCard>
               </motion.div>

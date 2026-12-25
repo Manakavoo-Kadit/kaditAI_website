@@ -39,19 +39,29 @@ export default function ExperiencePage() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           <BreathReveal delay={0.04} className="md:col-span-2">
-            <AgentMotionDemo />
+            <div id="agent" className="scroll-mt-28">
+              <AgentMotionDemo />
+            </div>
           </BreathReveal>
           <BreathReveal delay={0.08}>
-            <KnowledgeMotionDemo />
+            <div id="knowledge" className="scroll-mt-28">
+              <KnowledgeMotionDemo />
+            </div>
           </BreathReveal>
           <BreathReveal delay={0.12}>
-            <DocumentMotionDemo />
+            <div id="document" className="scroll-mt-28">
+              <DocumentMotionDemo />
+            </div>
           </BreathReveal>
           <BreathReveal delay={0.16}>
-            <ConversationMotionDemo />
+            <div id="conversation" className="scroll-mt-28">
+              <ConversationMotionDemo />
+            </div>
           </BreathReveal>
           <BreathReveal delay={0.2}>
-            <DecisionMotionDemo />
+            <div id="decision" className="scroll-mt-28">
+              <DecisionMotionDemo />
+            </div>
           </BreathReveal>
         </div>
       </main>

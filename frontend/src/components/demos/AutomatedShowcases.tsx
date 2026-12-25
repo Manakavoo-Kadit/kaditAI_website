@@ -99,158 +99,290 @@ function ShowcaseFrame({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 1. Knowledge Assistant — Automated Reading & Grounding Loop                */
+/* 1. Knowledge Assistant — 3-Turn Follow-Up Conversation & Grounding Loop    */
 /* -------------------------------------------------------------------------- */
+const KNOWLEDGE_TURNS = [
+  {
+    q: "What is our annual leave policy?",
+    a: "20 paid days per year, accrued monthly.",
+    sectionIdx: 0,
+    sectionLabel: "§ 2.1 Annual Leave",
+  },
+  {
+    q: "Can I roll over 7 unused days?",
+    a: "Up to 5 automatically — 2 extra need manager approval before Dec 15.",
+    sectionIdx: 1,
+    sectionLabel: "§ 2.2 Carry-Over Rule",
+  },
+  {
+    q: "How early should I submit a request?",
+    a: "At least 10 business days ahead for review within 2 days.",
+    sectionIdx: 2,
+    sectionLabel: "§ 2.4 Request Notice",
+  },
+];
+
 export function KnowledgeMotionDemo() {
   const [paused, setPaused] = useState(false);
-  const step = useLoopStep(4, 1800, paused);
+  // 6 beats: 0 (Q1) -> 1 (A1) -> 2 (Q2) -> 3 (A2) -> 4 (Q3) -> 5 (A3)
+  const step = useLoopStep(6, 1700, paused);
+  const visibleTurns = Math.floor(step / 2) + 1;
+  const activeSection = Math.floor(step / 2);
+  const showingAnswer = step % 2 === 1;
 
   return (
     <ShowcaseFrame
       title="Knowledge assistant"
-      caption="Finds the exact passage inside your documents"
+      caption="Multi-turn follow-ups grounded directly to exact document passages"
       paused={paused}
       onTogglePause={() => setPaused((p) => !p)}
+      stageClassName="min-h-[340px] sm:min-h-[380px]"
     >
-      <div className="relative w-full max-w-[380px] space-y-5">
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          className="ml-auto w-fit rounded-full border border-[#9db8c9]/35 bg-[#9db8c9]/[0.12] px-4 py-2 text-xs text-[#e7eff4]"
-        >
-          “What is our annual leave policy?”
-        </motion.div>
+      <div className="grid w-full max-w-[540px] gap-5 sm:grid-cols-12 sm:items-center">
+        {/* 3-turn conversation thread */}
+        <div className="flex flex-col gap-2.5 sm:col-span-7">
+          <div className="mb-1 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.08em] text-[#868c96]">
+            <span>Follow-up thread</span>
+            <span className="text-[#9db8c9]">Turn {activeSection + 1} / 3</span>
+          </div>
 
-        <div className="relative space-y-2.5 overflow-hidden rounded-2xl border border-white/10 bg-[#14181f] p-5">
-          {[0, 1, 2, 3].map((row) => {
-            const active = row === 1 && step >= 1;
+          {KNOWLEDGE_TURNS.slice(0, visibleTurns).map((turn, idx) => {
+            const isCurrent = idx === activeSection;
+            const answerReady = idx < activeSection || (isCurrent && showingAnswer);
             return (
               <motion.div
-                key={row}
-                animate={{
-                  backgroundColor: active
-                    ? "rgba(157,184,201,0.28)"
-                    : "rgba(255,255,255,0.06)",
-                  scaleX: active ? 1.015 : 1,
-                }}
-                transition={{ duration: 0.5 }}
-                className={cn(
-                  "h-2.5 rounded-full origin-left",
-                  row === 0 && "w-[70%]",
-                  row === 1 && "w-[92%]",
-                  row === 2 && "w-[82%]",
-                  row === 3 && "w-[55%]"
+                key={turn.q}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: isCurrent ? 1 : 0.62, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-1.5"
+              >
+                <div className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm border border-[#9db8c9]/35 bg-[#9db8c9]/[0.14] px-3 py-1.5 text-[11px] text-[#edf4f8]">
+                  {turn.q}
+                </div>
+                {answerReady && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35 }}
+                    className="w-fit max-w-[95%] rounded-2xl rounded-bl-sm border border-white/10 bg-[#151a22] px-3 py-2 text-[11px] leading-relaxed text-[#e5e3dd]"
+                  >
+                    <p>{turn.a}</p>
+                    <span className="mt-1 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.06em] text-[#9db8c9]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#9db8c9]" />
+                      {turn.sectionLabel}
+                    </span>
+                  </motion.div>
                 )}
-              />
+              </motion.div>
             );
           })}
+        </div>
 
-          {!paused && step === 1 && (
+        {/* Live grounded handbook excerpts */}
+        <div className="relative space-y-2 rounded-2xl border border-white/10 bg-[#12161d] p-4 sm:col-span-5">
+          <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[#868c96]">
+            Sample handbook
+          </p>
+          {KNOWLEDGE_TURNS.map((t, i) => {
+            const cited = i === activeSection && showingAnswer;
+            return (
+              <motion.div
+                key={t.sectionLabel}
+                animate={{
+                  borderColor: cited
+                    ? "rgba(157,184,201,0.6)"
+                    : "rgba(255,255,255,0.06)",
+                  backgroundColor: cited
+                    ? "rgba(157,184,201,0.16)"
+                    : "rgba(255,255,255,0.02)",
+                }}
+                transition={{ duration: 0.4 }}
+                className="rounded-xl border p-2.5"
+              >
+                <p
+                  className={cn(
+                    "font-mono text-[9px] uppercase tracking-[0.06em]",
+                    cited ? "text-[#9db8c9]" : "text-[#686d75]"
+                  )}
+                >
+                  {t.sectionLabel}
+                </p>
+                <div className="mt-1.5 space-y-1">
+                  <div
+                    className={cn(
+                      "h-1.5 w-full rounded-full",
+                      cited ? "bg-[#dce8ef]/65" : "bg-white/12"
+                    )}
+                  />
+                  <div
+                    className={cn(
+                      "h-1.5 w-3/4 rounded-full",
+                      cited ? "bg-[#9db8c9]/75" : "bg-white/10"
+                    )}
+                  />
+                </div>
+              </motion.div>
+            );
+          })}
+          {!paused && !showingAnswer && (
             <motion.div
-              initial={{ top: "8%", opacity: 0 }}
-              animate={{ top: "78%", opacity: [0, 0.9, 0] }}
-              transition={{ duration: 1.4, ease: "easeInOut" }}
-              className="pointer-events-none absolute right-0 left-0 h-px bg-gradient-to-r from-transparent via-[#9db8c9] to-transparent"
+              key={`scan-${activeSection}`}
+              initial={{ top: "14%", opacity: 0 }}
+              animate={{ top: "86%", opacity: [0, 0.9, 0] }}
+              transition={{ duration: 1.2, ease: "easeInOut" }}
+              className="pointer-events-none absolute right-2 left-2 h-px bg-gradient-to-r from-transparent via-[#9db8c9] to-transparent"
             />
           )}
         </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step >= 2 ? "ready" : "waiting"}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center justify-between rounded-xl border border-white/10 bg-[#11151b] px-4 py-3"
-          >
-            <span className="text-xs text-[#e5e3dd]">
-              {step >= 2 ? "20 paid days · up to 5 carried over" : "Locating source passage…"}
-            </span>
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full transition-colors duration-500",
-                step >= 2 ? "bg-[#9db8c9]" : "bg-white/20"
-              )}
-            />
-          </motion.div>
-        </AnimatePresence>
       </div>
     </ShowcaseFrame>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Document Intelligence — Automated Scan & Flag Loop                      */
+/* 2. Document Intelligence — Multi-Stage Laser Scan, Boxes & Math Check      */
 /* -------------------------------------------------------------------------- */
 export function DocumentMotionDemo() {
   const [paused, setPaused] = useState(false);
-  const step = useLoopStep(4, 1750, paused);
+  // 5 beats: 0 (scan) -> 1 (vendor+PO) -> 2 (subtotal) -> 3 (tax mismatch check) -> 4 (human flag)
+  const step = useLoopStep(5, 1650, paused);
 
-  const tags = [
-    { label: "Vendor", value: "Matched", flagged: false, showAt: 1 },
-    { label: "Total", value: "$896.00", flagged: false, showAt: 2 },
-    { label: "Tax", value: "Review flag", flagged: true, showAt: 3 },
+  const fields = [
+    { label: "Vendor", value: "Northwind Paper", note: "Matched", flagged: false, showAt: 1 },
+    { label: "PO Ref", value: "PO-88412", note: "Verified", flagged: false, showAt: 1 },
+    { label: "Subtotal", value: "$800.00", note: "2 lines", flagged: false, showAt: 2 },
+    { label: "Tax (10%)", value: "$96.00", note: "Expected $80", flagged: true, showAt: 3 },
   ];
 
   return (
     <ShowcaseFrame
       title="Document intelligence"
-      caption="Reads structure and surfaces what needs human attention"
+      caption="Scans layout, cross-checks arithmetic, and flags exceptions for review"
       paused={paused}
       onTogglePause={() => setPaused((p) => !p)}
+      stageClassName="min-h-[340px] sm:min-h-[380px]"
     >
-      <div className="flex w-full max-w-[390px] items-center justify-center gap-6">
-        <div className="relative h-[196px] w-[152px] shrink-0 overflow-hidden rounded-xl border border-black/10 bg-[#f6f4ef] p-4 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.6)]">
-          <div className="h-2 w-14 rounded-full bg-[#141518]/70" />
-          <div className="mt-5 space-y-2.5">
-            <div className="h-1.5 w-full rounded-full bg-[#141518]/12" />
-            <div className="h-1.5 w-[80%] rounded-full bg-[#141518]/12" />
-            <div className="h-1.5 w-[90%] rounded-full bg-[#141518]/12" />
-          </div>
-          <div className="mt-8 space-y-2 border-t border-black/10 pt-3">
-            <div
-              className={cn(
-                "h-2 w-16 rounded-full transition-colors duration-500",
-                step >= 3 ? "bg-[#c88d55]/60" : "bg-[#141518]/15"
-              )}
-            />
-            <div
-              className={cn(
-                "h-2.5 w-20 rounded-full transition-colors duration-500",
-                step >= 2 ? "bg-[#35596e]/45" : "bg-[#141518]/20"
-              )}
-            />
+      <div className="flex w-full max-w-[500px] flex-col items-center gap-6 sm:flex-row sm:justify-center">
+        {/* Crisp vector invoice with animated bounding boxes */}
+        <div className="relative h-[240px] w-[186px] shrink-0 overflow-hidden rounded-xl border border-black/15 bg-[#f7f5f0] p-4 text-[#141518] shadow-[0_24px_55px_-16px_rgba(0,0,0,0.65)]">
+          {/* Header box */}
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="h-2 w-16 rounded-full bg-[#141518]/75" />
+              <div className="mt-1.5 h-1.5 w-11 rounded-full bg-[#141518]/25" />
+            </div>
+            <span className="font-mono text-[8px] text-[#35596e]">#2041</span>
           </div>
 
+          {/* Bounding box: Vendor */}
           <motion.div
-            animate={paused ? { top: "50%" } : { top: ["6%", "90%", "6%"] }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute right-0 left-0 h-px bg-[#35596e]"
+            animate={{ opacity: step >= 1 ? 1 : 0 }}
+            className="absolute top-3 left-2.5 h-9 w-[108px] rounded border border-[#35596e] bg-[#35596e]/12"
           />
+
+          {/* Line items */}
+          <div className="mt-7 space-y-2 border-y border-black/10 py-3">
+            <div className="flex justify-between">
+              <div className="h-1.5 w-20 rounded-full bg-[#141518]/20" />
+              <div className="h-1.5 w-8 rounded-full bg-[#141518]/30" />
+            </div>
+            <div className="flex justify-between">
+              <div className="h-1.5 w-16 rounded-full bg-[#141518]/20" />
+              <div className="h-1.5 w-8 rounded-full bg-[#141518]/30" />
+            </div>
+          </div>
+
+          {/* Totals zone with self-aligned highlight boxes (zero pixel drift!) */}
+          <div className="mt-5 space-y-1 text-[9px] font-mono">
+            <motion.div
+              animate={{
+                borderColor: step >= 2 ? "rgba(53,89,110,0.85)" : "rgba(0,0,0,0)",
+                backgroundColor: step >= 2 ? "rgba(53,89,110,0.12)" : "rgba(0,0,0,0)",
+              }}
+              className="flex justify-between rounded border px-1.5 py-0.5 text-[#4c5158]"
+            >
+              <span>Sub</span>
+              <span>$800</span>
+            </motion.div>
+            <motion.div
+              animate={{
+                borderColor: step >= 3 ? "rgba(180,100,30,0.85)" : "rgba(0,0,0,0)",
+                backgroundColor: step >= 3 ? "rgba(224,169,115,0.28)" : "rgba(0,0,0,0)",
+              }}
+              className="flex justify-between rounded border px-1.5 py-0.5 font-medium text-[#8a4b16]"
+            >
+              <span>Tax 10%</span>
+              <span>$96</span>
+            </motion.div>
+            <div className="mt-1 flex justify-between border-t border-black/15 px-1.5 pt-1.5 font-semibold text-[#141518]">
+              <span>Total</span>
+              <span>$896</span>
+            </div>
+          </div>
+
+          {/* Sweeping laser scan + glow wash */}
+          {!paused && (
+            <motion.div
+              animate={{ top: ["-4%", "98%"] }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute right-0 left-0 h-8 bg-gradient-to-b from-transparent via-[#35596e]/18 to-[#35596e]/70"
+            />
+          )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-3">
-          {tags.map((tag) => {
-            const visible = step >= tag.showAt;
+        {/* Structured extracted cards + live arithmetic check */}
+        <div className="flex w-full flex-1 flex-col gap-2.5">
+          {fields.map((f) => {
+            const visible = step >= f.showAt;
             return (
               <motion.div
-                key={tag.label}
-                animate={{ opacity: visible ? 1 : 0.25, x: visible ? 0 : 10 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                key={f.label}
+                animate={{ opacity: visible ? 1 : 0.25, x: visible ? 0 : 12 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs",
-                  visible && tag.flagged
-                    ? "border-[#e0a973]/45 bg-[#e0a973]/[0.12] text-[#f0caa3]"
+                  "flex items-center justify-between rounded-xl border px-3.5 py-2 text-xs",
+                  visible && f.flagged
+                    ? "border-[#e0a973]/55 bg-[#e0a973]/[0.14] text-[#f0caa3]"
                     : visible
                       ? "border-[#9db8c9]/35 bg-[#151a22] text-[#f4f2ec]"
                       : "border-white/[0.08] bg-[#11151b] text-[#868c96]"
                 )}
               >
-                <span className="text-[#9fa5ae]">{tag.label}</span>
-                <span className="font-medium">{tag.value}</span>
+                <span className="text-[#9fa5ae]">{f.label}</span>
+                <span className="flex items-center gap-2">
+                  <span className="font-medium">{f.value}</span>
+                  {visible && (
+                    <span className="font-mono text-[9px] uppercase opacity-75">
+                      {f.note}
+                    </span>
+                  )}
+                </span>
               </motion.div>
             );
           })}
+
+          {/* Deterministic math check / human review callout */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step >= 4 ? "flag" : "check"}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className={cn(
+                "mt-1 rounded-xl border px-3.5 py-2.5 font-mono text-[10px]",
+                step >= 4
+                  ? "border-[#e0a973]/50 bg-[#e0a973]/[0.12] text-[#f4d7b8]"
+                  : "border-white/10 bg-[#0f1318] text-[#868c96]"
+              )}
+            >
+              {step >= 4
+                ? "FLAG · 10% × $800 = $80 ≠ $96 — Held for human review"
+                : step >= 3
+                  ? "Checking arithmetic rules…"
+                  : "Awaiting full field extraction…"}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </ShowcaseFrame>

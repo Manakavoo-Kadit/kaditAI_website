@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BreathReveal, CursorAura } from "@/components/editorial/HumanMotion";
+import { AmbientCrystal } from "@/components/visual/AmbientCrystal";
 import { CAREERS_COPY } from "@/content/site-data";
 
 export const metadata = {
@@ -30,8 +31,8 @@ export default function CareersPage() {
           </p>
         </div>
 
-        <BreathReveal className="mt-20 border-t border-black/10 pt-14">
-          <div className="max-w-[620px] rounded-[24px] border border-black/10 bg-[#fdfcfa] p-8 sm:p-10">
+        <BreathReveal className="mt-20 grid items-center gap-12 border-t border-black/10 pt-14 lg:grid-cols-12">
+          <div className="max-w-[620px] rounded-[24px] border border-black/10 bg-[#fdfcfa] p-8 sm:p-10 lg:col-span-7">
             <h2 className="text-xl font-medium tracking-[-0.015em]">
               Open roles
             </h2>
@@ -46,6 +47,9 @@ export default function CareersPage() {
                 Bring us a challenge instead
               </Link>
             </div>
+          </div>
+          <div className="hidden justify-center lg:col-span-5 lg:flex">
+            <AmbientCrystal variant="facet" tone="light" className="h-64 w-56" />
           </div>
         </BreathReveal>
       </main>

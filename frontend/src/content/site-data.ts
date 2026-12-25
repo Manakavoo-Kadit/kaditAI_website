@@ -309,99 +309,129 @@ export type CapabilityCategory =
 export interface CapabilityEnrichment {
   category: Exclude<CapabilityCategory, "All">;
   outcomeLine: string;
+  problem: string;
+  solution: string;
   examples: string[];
   relatedCaseSlug?: string;
+  relatedAppAnchor?: string;
 }
 
 export const CAPABILITY_ENRICHMENT: Record<string, CapabilityEnrichment> = {
   "generative-ai": {
     category: "Language & Agents",
     outcomeLine: "Turn dense information into clear, grounded answers and drafts.",
+    problem: "Teams lose hours rewriting notes and digging through scattered handbooks.",
+    solution: "Synthesizes concise, plain-language responses tied directly to approved sources.",
     examples: [
       "Cited policy & SOP assistants",
       "Executive briefing synthesis",
       "Plain-language customer explanations",
     ],
     relatedCaseSlug: "enterprise-knowledge-grounding",
+    relatedAppAnchor: "make-knowledge-accessible",
   },
   "agentic-ai": {
     category: "Language & Agents",
     outcomeLine: "Coordinate multi-step tasks across tools while keeping people in charge.",
+    problem: "Simple requests bounce across five separate apps before anyone acts.",
+    solution: "Runs parallel lookups and checks, pausing cleanly for human approval.",
     examples: [
       "Parallel research & triage agents",
       "Draft actions with human approval gates",
       "Policy-aware workflow routing",
     ],
     relatedCaseSlug: "multi-agent-service-operations",
+    relatedAppAnchor: "coordinate-repetitive-workflows",
   },
   "machine-learning": {
     category: "Documents & Data",
     outcomeLine: "Spot reliable patterns inside historical records and signals.",
+    problem: "Subtle anomalies and shifting trends stay hidden until quarters end.",
+    solution: "Flags unusual movement early using transparent statistical signals.",
     examples: [
       "Anomaly & exception detection",
       "Priority & demand forecasting",
       "Intelligent ticket categorization",
     ],
     relatedCaseSlug: "executive-decision-intelligence",
+    relatedAppAnchor: "make-data-understandable",
   },
   "computer-vision": {
     category: "Perception & Voice",
     outcomeLine: "Interpret visual details to support inspection and review.",
+    problem: "Manual inspection of scans, layouts, and images slows quality teams.",
+    solution: "Highlights regions needing a closer look before human sign-off.",
     examples: [
       "Layout-aware scan inspection",
       "Quality check assistance",
       "Visual asset tagging & indexing",
     ],
     relatedCaseSlug: "human-supervised-document-triage",
+    relatedAppAnchor: "simplify-document-work",
   },
   "voice-intelligence": {
     category: "Perception & Voice",
     outcomeLine: "Bring natural speech into workflows with clarity and empathy.",
+    problem: "Spoken requests and calls vanish unless someone types detailed notes.",
+    solution: "Transcribes, summarizes intent, and routes sensitive callers to specialists.",
     examples: [
       "Call transcription & concise summaries",
       "Voice-assisted field logging",
       "Multilingual customer intake",
     ],
     relatedCaseSlug: "multi-agent-service-operations",
+    relatedAppAnchor: "improve-customer-interactions",
   },
   "document-intelligence": {
     category: "Documents & Data",
     outcomeLine: "Transform unstructured invoices, forms, and reports into trusted records.",
+    problem: "Re-keying PDFs invites silent arithmetic and missing-field errors.",
+    solution: "Extracts structured values with visual boxes and deterministic math checks.",
     examples: [
       "Invoice extraction w/ math checks",
       "Contract clause highlighting",
       "Missing-field exception triage",
     ],
     relatedCaseSlug: "human-supervised-document-triage",
+    relatedAppAnchor: "simplify-document-work",
   },
   "data-intelligence": {
     category: "Documents & Data",
     outcomeLine: "Replace scattered spreadsheets with explainable operational clarity.",
+    problem: "Conflicting dashboards make weekly planning slow and uncertain.",
+    solution: "Aligns core metrics and translates changes into inspectable takeaways.",
     examples: [
       "Cross-system trend briefings",
       "Target variance explanations",
       "Self-serve analytical questions",
     ],
     relatedCaseSlug: "executive-decision-intelligence",
+    relatedAppAnchor: "make-data-understandable",
   },
   "intelligent-automation": {
     category: "Language & Agents",
     outcomeLine: "Remove repetitive handoffs across the tools teams already use.",
+    problem: "Skilled people spend days copying updates between disconnected tools.",
+    solution: "Connects intake, checks, and routing into one calm, traceable flow.",
     examples: [
       "Intake-to-approval orchestration",
       "Cross-app status synchronization",
       "Structured escalation summaries",
     ],
     relatedCaseSlug: "multi-agent-service-operations",
+    relatedAppAnchor: "connect-fragmented-systems",
   },
   "multimodal-ai": {
     category: "Perception & Voice",
     outcomeLine: "Reason smoothly across text, images, tables, and audio together.",
+    problem: "Real problems rarely live inside just one text box or single file.",
+    solution: "Unifies diagrams, photos, transcripts, and documents in one context.",
     examples: [
       "Visual + text troubleshooting guides",
       "Diagram & slide deck comprehension",
       "Rich meeting & document review",
     ],
     relatedCaseSlug: "enterprise-knowledge-grounding",
+    relatedAppAnchor: "connect-fragmented-systems",
   },
 };
