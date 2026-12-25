@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BreathReveal, CursorAura } from "@/components/editorial/HumanMotion";
-import { AmbientCrystal } from "@/components/visual/AmbientCrystal";
+import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { TextReveal } from "@/components/magicui/text-reveal";
 import { BRAND, ENTRY_COPY } from "@/content/site-data";
 
@@ -51,7 +51,7 @@ export default function DiscoverPage() {
             </p>
           </div>
           <div className="hidden justify-center lg:col-span-4 lg:flex">
-            <AmbientCrystal variant="facet" tone="light" className="h-64 w-56" />
+            <FloatingArtifact variant="crystal-shard" accent="terracotta" tone="light" drift={28} className="h-64 w-56" />
           </div>
         </section>
 

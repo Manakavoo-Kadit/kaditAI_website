@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CursorAura, MagneticWrap } from "@/components/editorial/HumanMotion";
-import { AmbientCrystal } from "@/components/visual/AmbientCrystal";
+import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { CONTACT_COPY } from "@/content/site-data";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
@@ -75,7 +75,7 @@ export default function ContactPage() {
               {CONTACT_COPY.privacyNote}
             </p>
             <div className="hidden pt-10 lg:block">
-              <AmbientCrystal variant="prism-line" tone="light" className="h-28 w-72" />
+              <FloatingArtifact variant="prism-ring" accent="cobalt" tone="light" drift={20} className="h-44 w-44" />
             </div>
           </div>
 

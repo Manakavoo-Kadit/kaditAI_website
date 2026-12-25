@@ -211,6 +211,27 @@ function CapabilityVisual({ id }: { id: string }) {
   );
 }
 
+const CATEGORY_ACCENT: Record<string, { label: string; dot: string; border: string; link: string }> = {
+  "Language & Agents": {
+    label: "text-[#2d5fa8]",
+    dot: "bg-[#2d5fa8]",
+    border: "hover:border-[#2d5fa8]/45",
+    link: "text-[#2d5fa8]",
+  },
+  "Documents & Data": {
+    label: "text-[#965c1d]",
+    dot: "bg-[#965c1d]",
+    border: "hover:border-[#965c1d]/45",
+    link: "text-[#965c1d]",
+  },
+  "Perception & Voice": {
+    label: "text-[#b8563a]",
+    dot: "bg-[#b8563a]",
+    border: "hover:border-[#b8563a]/45",
+    link: "text-[#b8563a]",
+  },
+};
+
 export function PossibilitiesMonograph() {
   const [category, setCategory] = useState<CapabilityCategory>("All");
 
@@ -258,6 +279,9 @@ export function PossibilitiesMonograph() {
         >
           {filtered.map((item) => {
             const extra = CAPABILITY_ENRICHMENT[item.id];
+            const accent =
+              CATEGORY_ACCENT[extra?.category ?? "Language & Agents"] ??
+              CATEGORY_ACCENT["Language & Agents"];
             return (
               <motion.div
                 layout
@@ -269,7 +293,10 @@ export function PossibilitiesMonograph() {
               >
                 <PointerSheenCard
                   tone="light"
-                  className="flex h-full flex-col justify-between rounded-[24px] border border-black/10 bg-[#fdfcfa] p-6 transition-colors hover:border-[#35596e]/35 sm:p-7"
+                  className={cn(
+                    "flex h-full flex-col justify-between rounded-[24px] border border-black/10 bg-[#fdfcfa] p-6 transition-colors sm:p-7",
+                    accent.border
+                  )}
                 >
                   <div>
                     {/* Dark minimalist animated visual window */}
@@ -280,7 +307,8 @@ export function PossibilitiesMonograph() {
                       <CapabilityVisual id={item.id} />
                     </div>
 
-                    <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#686d75]">
+                    <p className={cn("inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.08em]", accent.label)}>
+                      <span className={cn("h-1.5 w-1.5 rounded-full", accent.dot)} />
                       {extra?.category}
                     </p>
                     <h2 className="mt-2 text-2xl font-normal tracking-[-0.025em] text-[#141518]">

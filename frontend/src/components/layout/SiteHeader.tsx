@@ -18,12 +18,11 @@ import { useSurfacePolarity } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { TopScrollThread } from "@/components/editorial/HumanMotion";
 
+// Ultra-minimal 3-item desktop navbar — every destination owns one unique purpose.
 const PRIMARY_LINKS = [
-  { label: "Discover", href: "/discover" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Possibilities", href: "/possibilities" },
-  { label: "Applications", href: "/applications" },
-  { label: "Experience", href: "/experience" },
+  { label: "Work", href: "/case-studies" },
+  { label: "Capabilities", href: "/possibilities" },
+  { label: "Demos", href: "/experience" },
 ];
 
 export function SiteHeader({
@@ -54,13 +53,12 @@ export function SiteHeader({
           "fixed top-0 right-0 left-0 z-40 transition-all duration-300",
           scrolled
             ? isDark
-              ? "border-b border-white/10 bg-[#0a0b0e]/70 backdrop-blur-xl"
-              : "border-b border-black/[0.07] bg-[#f5f3ee]/80 backdrop-blur-xl"
+              ? "border-b border-white/10 bg-[#080a0f]/75 backdrop-blur-xl"
+              : "border-b border-black/[0.07] bg-[#f5f3ee]/82 backdrop-blur-xl"
             : "bg-transparent"
         )}
       >
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
-          {/* Wordmark */}
           <Link
             href="/"
             className={cn(
@@ -68,16 +66,17 @@ export function SiteHeader({
               isDark ? "text-[#f4f2ec]" : "text-[#141518]"
             )}
           >
-            KADIT<span className={isDark ? "text-[#9db8c9]" : "text-[#35596e]"}>.ai</span>
+            KADIT<span className={isDark ? "text-[#e49174]" : "text-[#2d5fa8]"}>.ai</span>
           </Link>
 
-          {/* Whisper-quiet minimalist inline desktop links */}
+          {/* Ultra-minimal 3-item inline desktop nav */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-8 lg:flex"
+            className="hidden items-center gap-10 md:flex"
           >
             {PRIMARY_LINKS.map((link) => {
-              const active = pathname === link.href;
+              const active =
+                pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
@@ -99,7 +98,7 @@ export function SiteHeader({
                       aria-hidden="true"
                       className={cn(
                         "absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full",
-                        isDark ? "bg-[#9db8c9]" : "bg-[#35596e]"
+                        isDark ? "bg-[#e49174]" : "bg-[#2d5fa8]"
                       )}
                     />
                   )}
@@ -108,15 +107,15 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Right cluster: calm pill CTA + Menu trigger */}
+          {/* Right cluster: persistent CTA + full-screen Menu */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               href="/contact"
               className={cn(
                 "hidden items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.02em] transition-all duration-300 sm:inline-flex",
                 isDark
-                  ? "bg-[#f4f2ec] text-[#0a0b0e] hover:bg-[#dfe8ee]"
-                  : "bg-[#141518] text-[#f5f3ee] hover:bg-[#2a2f38]"
+                  ? "bg-[#f4f2ec] text-[#080a0f] hover:bg-[#e49174] hover:text-[#080a0f]"
+                  : "bg-[#141518] text-[#f5f3ee] hover:bg-[#2d5fa8]"
               )}
             >
               <span>{BRAND.ctaLabel}</span>
@@ -140,28 +139,25 @@ export function SiteHeader({
                     <span
                       className={cn(
                         "h-1 w-1 rounded-full",
-                        isDark ? "bg-[#f4f2ec]" : "bg-[#141518]"
+                        isDark ? "bg-[#7ca6e8]" : "bg-[#2d5fa8]"
                       )}
                     />
                     <span
                       className={cn(
                         "h-1 w-1 rounded-full",
-                        isDark ? "bg-[#9db8c9]" : "bg-[#35596e]"
+                        isDark ? "bg-[#e49174]" : "bg-[#b8563a]"
                       )}
                     />
                   </span>
                 </button>
               </SheetTrigger>
 
-              {/* Concept B Full-Bleed Minimalist Editorial Overlay */}
               <SheetContent
                 data-surface="dark"
-                className="flex flex-col justify-between bg-[#0a0b0e] px-6 py-6 text-[#f4f2ec] sm:px-10 lg:px-14"
-                overlayClassName="bg-[#0a0b0e]/92 backdrop-blur-xl"
+                className="flex flex-col justify-between bg-[#080a0f] px-6 py-6 text-[#f4f2ec] sm:px-10 lg:px-14"
+                overlayClassName="bg-[#080a0f]/94 backdrop-blur-xl"
               >
-                <SheetTitle className="sr-only">
-                  KADIT.ai Navigation
-                </SheetTitle>
+                <SheetTitle className="sr-only">KADIT.ai Navigation</SheetTitle>
                 <SheetDescription className="sr-only">
                   Navigate directly to any section of KADIT.ai.
                 </SheetDescription>
@@ -172,7 +168,7 @@ export function SiteHeader({
                     onClick={() => setOpen(false)}
                     className="text-[15px] font-semibold tracking-[0.04em]"
                   >
-                    KADIT<span className="text-[#9db8c9]">.ai</span>
+                    KADIT<span className="text-[#e49174]">.ai</span>
                   </Link>
                   <SheetClose asChild>
                     <button
@@ -182,7 +178,7 @@ export function SiteHeader({
                       Close
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#9db8c9]"
+                        className="h-1.5 w-1.5 rounded-full bg-[#e49174]"
                       />
                     </button>
                   </SheetClose>
@@ -212,15 +208,15 @@ export function SiteHeader({
                               className={cn(
                                 "group flex items-baseline justify-between py-4 transition-colors sm:py-5",
                                 active
-                                  ? "text-[#9db8c9]"
-                                  : "text-[#f4f2ec] hover:text-[#9db8c9]"
+                                  ? "text-[#e49174]"
+                                  : "text-[#f4f2ec] hover:text-[#7ca6e8]"
                               )}
                             >
                               <span className="text-[clamp(1.65rem,3.6vw,3.1rem)] font-normal leading-none tracking-[-0.03em]">
                                 {item.label}
                               </span>
                               <ArrowUpRight
-                                className="h-5 w-5 text-[#868c96] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#9db8c9]"
+                                className="h-5 w-5 text-[#868c96] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e49174]"
                                 strokeWidth={1.5}
                               />
                             </Link>
@@ -241,7 +237,7 @@ export function SiteHeader({
                       <Link
                         href="/contact"
                         onClick={() => setOpen(false)}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#f4f2ec] px-6 py-3 text-xs font-medium tracking-[0.02em] text-[#0a0b0e] transition-colors hover:bg-[#dfe8ee]"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#f4f2ec] px-6 py-3 text-xs font-medium tracking-[0.02em] text-[#080a0f] transition-colors hover:bg-[#e49174]"
                       >
                         {BRAND.ctaLabel}
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />

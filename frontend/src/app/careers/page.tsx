@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BreathReveal, CursorAura } from "@/components/editorial/HumanMotion";
-import { AmbientCrystal } from "@/components/visual/AmbientCrystal";
+import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { CAREERS_COPY } from "@/content/site-data";
 
 export const metadata = {
@@ -49,7 +49,7 @@ export default function CareersPage() {
             </div>
           </div>
           <div className="hidden justify-center lg:col-span-5 lg:flex">
-            <AmbientCrystal variant="facet" tone="light" className="h-64 w-56" />
+            <FloatingArtifact variant="orbital-triad" accent="sage" tone="light" drift={24} className="h-56 w-64" />
           </div>
         </BreathReveal>
       </main>

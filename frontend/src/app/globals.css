@@ -23,6 +23,16 @@
   --color-mineral-dark: #9db8c9;
   --color-mineral-light: #35596e;
 
+  /* Muted domain accents (WCAG 2.2 AA tuned on #f5f3ee & #0a0b0e) */
+  --color-cobalt-light: #2d5fa8;
+  --color-cobalt-dark: #7ca6e8;
+  --color-terracotta-light: #b8563a;
+  --color-terracotta-dark: #e49174;
+  --color-sage-light: #3f6d54;
+  --color-sage-dark: #87b99d;
+  --color-amber-light: #965c1d;
+  --color-amber-dark: #e2b071;
+
   --font-sans: var(--font-active-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-active-mono), ui-monospace, SFMono-Regular, monospace;
 }
