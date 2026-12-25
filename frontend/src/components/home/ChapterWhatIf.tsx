@@ -9,17 +9,8 @@ import { cn } from "@/lib/utils";
 
 const CYCLE_MS = 4600;
 
-const ACCENT_BG: Record<"blue" | "amber" | "green", string> = {
-  blue: "bg-[#02a5e7]",
-  amber: "bg-[#f89f1b]",
-  green: "bg-[#5cb947]",
-};
-
-const ACCENT_TEXT: Record<"blue" | "amber" | "green", string> = {
-  blue: "text-[#02a5e7]",
-  amber: "text-[#f89f1b]",
-  green: "text-[#5cb947]",
-};
+const ACCENT_BG = "bg-[#02a5e7]";
+const ACCENT_TEXT = "text-[#02a5e7]";
 
 export function ChapterWhatIf() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -170,10 +161,10 @@ export function ChapterWhatIf() {
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full transition-colors",
-                        selected ? ACCENT_BG[q.accent] : "bg-white/20"
+                        selected ? ACCENT_BG : "bg-white/20"
                       )}
                     />
-                    <span className={selected ? ACCENT_TEXT[q.accent] : ""}>
+                    <span className={selected ? ACCENT_TEXT : ""}>
                       {q.index} · {q.tag}
                     </span>
                   </div>
@@ -191,8 +182,8 @@ export function ChapterWhatIf() {
                       animate={{ scaleX: 1 }}
                       transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
                       className={cn(
-                        "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left opacity-80",
-                        ACCENT_BG[q.accent]
+                        "absolute right-0 bottom-0 left-0 h-[1.5px] origin-left opacity-85",
+                        ACCENT_BG
                       )}
                     />
                   )}

@@ -186,7 +186,7 @@ export function ChapterComplexityClarity() {
         </div>
       </div>
 
-      {/* Subtle #5CB947 horizon rule leading downward */}
+      {/* Subtle KADIT blue horizon rule leading downward */}
       <div
         ref={railRef}
         aria-hidden="true"
@@ -195,7 +195,7 @@ export function ChapterComplexityClarity() {
         <div className="h-px w-full bg-black/10">
           <motion.div
             style={prefersReduced ? { scaleX: 1 } : { scaleX: railScaleX }}
-            className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#5cb947] to-transparent"
+            className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#02a5e7] to-transparent"
           />
         </div>
       </div>

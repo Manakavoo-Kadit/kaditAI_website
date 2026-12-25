@@ -13,21 +13,9 @@ import {
 import { MINIMAL_ARCH_LAYERS } from "@/content/home";
 import { cn } from "@/lib/utils";
 
-const DOT_COLOR: Record<"blue" | "green" | "amber", string> = {
-  blue: "bg-[#02a5e7]",
-  green: "bg-[#5cb947]",
-  amber: "bg-[#f89f1b]",
-};
-
-const BORDER_ACTIVE: Record<"blue" | "green" | "amber", string> = {
-  blue: "border-[#02a5e7]/70 bg-[#0d1924]",
-  green: "border-[#5cb947]/65 bg-[#0f1d13]",
-  amber: "border-[#f89f1b]/65 bg-[#1b160d]",
-};
-
 /**
- * Minimal Section 03 — 6 clean architectural strata separating softly on scroll.
- * Pure visual hierarchy, zero dense engineering prose on the homepage.
+ * Minimal Section 03 — 6 architectural obsidian strata + KADIT blue accent.
+ * Zero mixed rainbow colors: monochrome black/silver + single signature blue.
  */
 export function ChapterMinimalStack() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -44,7 +32,6 @@ export function ChapterMinimalStack() {
     mass: 0.45,
   });
 
-  // Subtle vertical expansion across the 6 layers as visitor scrolls through
   const gapPx = useTransform(smooth, [0.1, 0.55], [4, 14]);
   const railScale = useTransform(smooth, [0.15, 0.6], [0.25, 1]);
 
@@ -56,7 +43,7 @@ export function ChapterMinimalStack() {
       aria-labelledby="s03-heading"
       className="relative overflow-hidden bg-[#0a0c10] text-[#f4f2ec]"
     >
-      {/* Gentle alabaster -> obsidian fade handoff at top */}
+      {/* Gentle alabaster -> obsidian handoff */}
       <div
         aria-hidden="true"
         className="h-20 w-full sm:h-24"
@@ -68,7 +55,6 @@ export function ChapterMinimalStack() {
 
       <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-24 sm:px-8 lg:px-14 lg:pt-20 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Minimal Heading */}
           <div className="space-y-6 lg:col-span-5">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#02a5e7]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
@@ -76,25 +62,25 @@ export function ChapterMinimalStack() {
             </p>
             <h2
               id="s03-heading"
-              className="text-[clamp(2.1rem,4.2vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.035em]"
+              className="text-[clamp(2.1rem,4.2vw,3.45rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#f4f2ec]"
             >
               Simple outside.
               <br />
               Disciplined inside.
             </h2>
 
-            {/* 3 cross-cutting legend marks (minimal, no paragraphs) */}
-            <div className="flex flex-wrap gap-4 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#b9bdc4]">
-              <span className="inline-flex items-center gap-2">
+            {/* Stepped monochrome/blue cross-cutting legend */}
+            <div className="flex flex-wrap gap-5 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#868c96]">
+              <span className="inline-flex items-center gap-2 text-[#d2d5da]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
                 Security
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5cb947]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]/55" />
                 Observability
               </span>
               <span className="inline-flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#f89f1b]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#f4f2ec]/40" />
                 Evaluation
               </span>
             </div>
@@ -113,7 +99,6 @@ export function ChapterMinimalStack() {
             </div>
           </div>
 
-          {/* 6 Minimal Stacked Strata + 3 Vertical Guardrail Threads */}
           <div className="relative flex items-stretch gap-5 lg:col-span-7">
             <motion.div
               style={prefersReduced ? { gap: 10 } : { gap: gapPx }}
@@ -132,7 +117,7 @@ export function ChapterMinimalStack() {
                     className={cn(
                       "flex items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all duration-300 cursor-pointer",
                       active
-                        ? BORDER_ACTIVE[layer.accent]
+                        ? "border-[#02a5e7]/75 bg-[#0c1824]"
                         : "border-white/10 bg-white/[0.025] hover:border-white/25"
                     )}
                   >
@@ -151,9 +136,8 @@ export function ChapterMinimalStack() {
                     </span>
                     <span
                       className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-transform",
-                        DOT_COLOR[layer.accent],
-                        active ? "scale-125" : "opacity-45"
+                        "h-1.5 w-1.5 rounded-full transition-all",
+                        active ? "scale-125 bg-[#02a5e7]" : "bg-white/20"
                       )}
                     />
                   </button>
@@ -161,13 +145,13 @@ export function ChapterMinimalStack() {
               })}
             </motion.div>
 
-            {/* 3 razor-thin vertical cross-cutting rails */}
+            {/* 3 stepped blue/silver cross-cutting guardrail threads */}
             <div aria-hidden="true" className="hidden items-stretch gap-2.5 sm:flex">
-              {["bg-[#02a5e7]", "bg-[#5cb947]", "bg-[#f89f1b]"].map((c, i) => (
+              {["bg-[#02a5e7]", "bg-[#02a5e7]/50", "bg-[#f4f2ec]/30"].map((c, i) => (
                 <div key={i} className="relative h-full w-[2px] rounded-full bg-white/10">
                   <motion.div
                     style={prefersReduced ? { scaleY: 1 } : { scaleY: railScale }}
-                    className={cn("h-full w-full origin-top rounded-full opacity-80", c)}
+                    className={cn("h-full w-full origin-top rounded-full", c)}
                   />
                 </div>
               ))}

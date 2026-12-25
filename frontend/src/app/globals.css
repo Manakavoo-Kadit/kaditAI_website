@@ -19,10 +19,22 @@
   --color-ink-dark-secondary: #b9bdc4;
   --color-ink-dark-muted: #868c96;
 
-  /* Official KADIT.ai brand palette */
-  --color-brand-blue: #02a5e7;        /* Dominant accent — 7.11:1 on #080A0F */
-  --color-brand-green: #5cb947;       /* Supporting accent — 8.00:1 on #080A0F */
-  --color-brand-amber: #f89f1b;       /* Selective emphasis — 9.40:1 on #080A0F */
+  /* ------------------------------------------------------------------ */
+  /* KADIT.ai Standardized Color Contract                               */
+  /* Dominant UI: Monochrome Black/Alabaster + Signature Blue (#02A5E7) */
+  /*   - Headings:          #F4F2EC (dark) / #141518 (light)            */
+  /*   - Body copy:         #D2D5DA (dark) / #2D3136 (light)            */
+  /*   - Muted / metadata:  #868C96 (dark) / #686D75 (light)            */
+  /*   - Button fill:       #F4F2EC (dark) / #141518 (light)            */
+  /*   - Button hover:      #02A5E7 (dark) / #006B97 (light)            */
+  /*   - Links / active UI: #02A5E7 (dark) / #006B97 (light)            */
+  /* Semantic accents ONLY (never decorative striping):                 */
+  /*   - Pass / Verified:   #5CB947 (dark/dot) / #2E721E (light text)   */
+  /*   - Warning / Flag:    #F89F1B (dark/icon) / #8F5600 (light text)  */
+  /* ------------------------------------------------------------------ */
+  --color-brand-blue: #02a5e7;        /* Dominant signature accent — 7.11:1 on #080A0F */
+  --color-brand-green: #5cb947;       /* Semantic pass/approved only — 8.00:1 on #080A0F */
+  --color-brand-amber: #f89f1b;       /* Semantic warning/flag only — 9.40:1 on #080A0F */
 
   /* Accessible light-surface text siblings (WCAG 2.2 AA verified on #F5F3EE) */
   --color-brand-blue-text: #006b97;   /* 5.33:1 on #F5F3EE */

@@ -79,25 +79,25 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
         }}
         className="relative overflow-hidden bg-[#080a0f] text-[#f4f2ec]"
       >
-        {/* Subtle live Paper Shaders MeshGradient horizon ribbon (offscreen paused) */}
+        {/* Subtle live Paper Shaders MeshGradient horizon ribbon (cohesive obsidian + blue) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[340px] opacity-36"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[340px] opacity-38"
         >
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(60% 80% at 24% 14%, rgba(2,165,231,0.34), transparent 70%), radial-gradient(45% 65% at 74% 18%, rgba(92,185,71,0.22), transparent 70%), radial-gradient(30% 45% at 88% 28%, rgba(248,159,27,0.12), transparent 70%)",
+                "radial-gradient(62% 82% at 32% 10%, rgba(2,165,231,0.34), transparent 72%), radial-gradient(45% 65% at 78% 18%, rgba(2,107,153,0.22), transparent 70%)",
             }}
           />
           {shouldRenderShader && (
             <MeshGradientShader
               style={{ width: "100%", height: "100%" }}
-              colors={["#080a0f", "#035578", "#234a1c", "#4d3209"]}
-              distortion={0.6}
-              swirl={0.14}
-              speed={0.24}
+              colors={["#080a0f", "#042538", "#026b99", "#0c1824"]}
+              distortion={0.55}
+              swirl={0.12}
+              speed={0.22}
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#080a0f]/65 to-[#080a0f]" />
@@ -160,13 +160,13 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
             </div>
           </div>
 
-          {/* Monumental edge-to-edge interactive KADIT.ai wordmark */}
+          {/* Monumental edge-to-edge interactive KADIT.ai wordmark (silver + signature blue sheen) */}
           <div className="relative border-t border-white/10 pt-8 pb-4 text-center select-none">
             <p
               aria-label="KADIT.ai"
               className="bg-clip-text text-[clamp(4rem,18vw,17.5rem)] font-medium leading-[0.82] tracking-[-0.055em] text-transparent transition-[background] duration-300"
               style={{
-                backgroundImage: `radial-gradient(46% 96% at ${mousePos.x}% ${mousePos.y}%, #f4f2ec 0%, #02a5e7 28%, rgba(2,165,231,0.42) 52%, rgba(92,185,71,0.28) 72%, rgba(248,159,27,0.16) 86%, rgba(244,242,236,0.10) 100%)`,
+                backgroundImage: `radial-gradient(42% 96% at ${mousePos.x}% ${mousePos.y}%, #f4f2ec 0%, #02a5e7 32%, rgba(2,165,231,0.38) 58%, rgba(244,242,236,0.14) 84%, rgba(244,242,236,0.08) 100%)`,
               }}
             >
               KADIT.ai

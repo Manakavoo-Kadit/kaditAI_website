@@ -38,20 +38,20 @@ const ARTIFACT_ICON: Record<
 
 const DOT_BG: Record<"blue" | "amber" | "green", string> = {
   blue: "bg-[#02a5e7]",
-  amber: "bg-[#f89f1b]",
-  green: "bg-[#5cb947]",
+  amber: "bg-[#f89f1b]", // semantic warning only
+  green: "bg-[#5cb947]", // semantic approval only
 };
 
 const BAR_TINT: Record<"blue" | "amber" | "green", string> = {
   blue: "bg-[#02a5e7]/55",
-  amber: "bg-[#f89f1b]/75",
-  green: "bg-[#5cb947]/65",
+  amber: "bg-[#02a5e7]/40",
+  green: "bg-[#02a5e7]/40",
 };
 
 const CHIP_STYLE: Record<"blue" | "amber" | "green", string> = {
-  blue: "border-[#02a5e7]/40 bg-[#02a5e7]/[0.08] text-[#006b97]",
-  amber: "border-[#f89f1b]/50 bg-[#f89f1b]/[0.12] text-[#8f5600]",
-  green: "border-[#5cb947]/45 bg-[#5cb947]/[0.1] text-[#2e721e]",
+  blue: "border-[#02a5e7]/35 bg-[#02a5e7]/[0.07] text-[#006b97]",
+  amber: "border-[#f89f1b]/45 bg-[#f89f1b]/[0.09] text-[#8f5600]", // semantic flag only
+  green: "border-[#5cb947]/40 bg-[#5cb947]/[0.08] text-[#2e721e]", // semantic pass/approval only
 };
 
 function SuperMotionArtifactCard({
@@ -165,7 +165,7 @@ export function ArtifactTransformDesktop({
         </motion.div>
       </div>
 
-      {/* Animated SVG Relationship Bridges */}
+      {/* Animated SVG Relationship Bridges — unified KADIT blue */}
       <motion.div
         style={{ opacity: arcOpacity }}
         className="relative z-0 mx-auto my-2 h-14 w-full"
@@ -176,14 +176,14 @@ export function ArtifactTransformDesktop({
             d="M 100 0 C 100 42, 300 42, 300 0"
             fill="none"
             stroke="#02a5e7"
-            strokeWidth="1.8"
+            strokeWidth="1.7"
             style={{ pathLength: arcDraw }}
           />
           <motion.path
             d="M 300 0 C 300 48, 500 48, 500 0"
             fill="none"
-            stroke="#f89f1b"
-            strokeWidth="1.6"
+            stroke="#02a5e7"
+            strokeWidth="1.5"
             strokeDasharray="6 5"
             style={{ pathLength: arcDraw }}
           />
@@ -191,21 +191,21 @@ export function ArtifactTransformDesktop({
             d="M 500 0 C 500 48, 700 48, 700 0"
             fill="none"
             stroke="#02a5e7"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
             style={{ pathLength: arcDraw }}
           />
           <motion.path
             d="M 700 0 C 700 42, 900 42, 900 0"
             fill="none"
-            stroke="#5cb947"
-            strokeWidth="1.8"
+            stroke="#02a5e7"
+            strokeWidth="1.7"
             style={{ pathLength: arcDraw }}
           />
-          <circle cx="100" cy="3" r="3.5" fill="#02a5e7" />
-          <circle cx="300" cy="3" r="3.5" fill="#f89f1b" />
-          <circle cx="500" cy="3" r="3.5" fill="#006b97" />
-          <circle cx="700" cy="3" r="3.5" fill="#5cb947" />
-          <circle cx="900" cy="3" r="3.5" fill="#5cb947" />
+          <circle cx="100" cy="3" r="3" fill="#141518" />
+          <circle cx="300" cy="3" r="3" fill="#02a5e7" />
+          <circle cx="500" cy="3" r="3" fill="#141518" />
+          <circle cx="700" cy="3" r="3" fill="#02a5e7" />
+          <circle cx="900" cy="3" r="3" fill="#141518" />
         </svg>
 
         {/* Scroll-linked traveling signal bead */}
@@ -233,27 +233,17 @@ export function ArtifactTransformDesktop({
           return (
             <div
               key={out.id}
-              className={cn(
-                "flex min-h-[152px] flex-col justify-between rounded-2xl border p-6 shadow-[0_22px_50px_-26px_rgba(20,21,24,0.22)]",
-                isGreen
-                  ? "border-[#5cb947]/50 bg-[#f2f8f0]"
-                  : "border-black/12 bg-[#fdfcfa]"
-              )}
+              className="flex min-h-[152px] flex-col justify-between rounded-2xl border border-black/12 bg-[#fdfcfa] p-6 shadow-[0_22px_50px_-26px_rgba(20,21,24,0.22)]"
             >
               <div className="flex items-center justify-between">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.09em]",
-                    isGreen ? "text-[#2e721e]" : "text-[#006b97]"
-                  )}
-                >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.09em] text-[#006b97]">
                   <Icon className="h-3.5 w-3.5" strokeWidth={1.7} />
                   {out.label}
                 </span>
                 <span
                   className={cn(
                     "rounded-full border px-2.5 py-0.5 font-mono text-[10px]",
-                    CHIP_STYLE[out.tone]
+                    isGreen ? CHIP_STYLE.green : CHIP_STYLE.blue
                   )}
                 >
                   {out.pill}
@@ -266,12 +256,7 @@ export function ArtifactTransformDesktop({
                     {out.title}
                   </p>
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span
-                      className={cn(
-                        "h-1.5 w-14 rounded-full",
-                        isGreen ? "bg-[#5cb947]" : "bg-[#02a5e7]"
-                      )}
-                    />
+                    <span className="h-1.5 w-14 rounded-full bg-[#02a5e7]" />
                     <span className="h-1.5 w-6 rounded-full bg-black/10" />
                   </div>
                 </div>
@@ -363,20 +348,10 @@ export function ArtifactTransformDiscrete({
           {CLARITY_OUTCOMES.map((out) => (
             <div
               key={out.id}
-              className={cn(
-                "flex items-center justify-between rounded-2xl border p-5",
-                out.tone === "green"
-                  ? "border-[#5cb947]/50 bg-[#f2f8f0]"
-                  : "border-black/12 bg-[#fdfcfa]"
-              )}
+              className="flex items-center justify-between rounded-2xl border border-black/12 bg-[#fdfcfa] p-5"
             >
               <div>
-                <span
-                  className={cn(
-                    "font-mono text-[10px] uppercase tracking-[0.09em]",
-                    out.tone === "green" ? "text-[#2e721e]" : "text-[#006b97]"
-                  )}
-                >
+                <span className="font-mono text-[10px] uppercase tracking-[0.09em] text-[#006b97]">
                   {out.label}
                 </span>
                 <p className="mt-1 text-base font-medium text-[#141518]">{out.title}</p>
@@ -384,7 +359,7 @@ export function ArtifactTransformDiscrete({
               <span
                 className={cn(
                   "rounded-full border px-2.5 py-0.5 font-mono text-[10px]",
-                  CHIP_STYLE[out.tone]
+                  out.tone === "green" ? CHIP_STYLE.green : CHIP_STYLE.blue
                 )}
               >
                 {out.pill}

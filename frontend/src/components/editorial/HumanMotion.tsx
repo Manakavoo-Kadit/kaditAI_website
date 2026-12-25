@@ -73,8 +73,8 @@ export function CursorAura({
         x: haloX,
         y: haloY,
         background: isDark
-          ? "radial-gradient(circle, rgba(2,165,231,0.14) 0%, rgba(92,185,71,0.04) 40%, transparent 72%)"
-          : "radial-gradient(circle, rgba(2,165,231,0.09) 0%, rgba(20,21,24,0.02) 44%, transparent 72%)",
+          ? "radial-gradient(circle, rgba(2,165,231,0.13) 0%, rgba(2,165,231,0.03) 42%, transparent 72%)"
+          : "radial-gradient(circle, rgba(2,165,231,0.08) 0%, rgba(20,21,24,0.02) 44%, transparent 72%)",
       }}
     />
   );

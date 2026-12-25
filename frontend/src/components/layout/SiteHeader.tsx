@@ -132,10 +132,13 @@ export function SiteHeader({
                   )}
                 >
                   <span>Menu</span>
-                  <span aria-hidden="true" className="flex gap-1">
-                    <span className="h-1 w-1 rounded-full bg-[#02a5e7]" />
-                    <span className="h-1 w-1 rounded-full bg-[#5cb947]" />
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full",
+                      isDark ? "bg-[#02a5e7]" : "bg-[#006b97]"
+                    )}
+                  />
                 </button>
               </SheetTrigger>
 
@@ -203,7 +206,7 @@ export function SiteHeader({
                                 {item.label}
                               </span>
                               <ArrowUpRight
-                                className="h-5 w-5 text-[#868c96] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#5cb947]"
+                                className="h-5 w-5 text-[#868c96] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#02a5e7]"
                                 strokeWidth={1.5}
                               />
                             </Link>
