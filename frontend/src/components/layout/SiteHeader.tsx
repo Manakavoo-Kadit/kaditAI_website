@@ -20,6 +20,7 @@ import { TopScrollThread } from "@/components/editorial/HumanMotion";
 
 const PRIMARY_LINKS = [
   { label: "Discover", href: "/discover" },
+  { label: "Case Studies", href: "/case-studies" },
   { label: "Possibilities", href: "/possibilities" },
   { label: "Applications", href: "/applications" },
   { label: "Experience", href: "/experience" },

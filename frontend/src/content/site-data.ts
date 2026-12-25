@@ -14,11 +14,12 @@ export const BRAND = {
 
 export const NAV_ITEMS = [
   { index: "01", label: "Discover", href: "/discover", playgroundHref: "/playground/transitions" },
-  { index: "02", label: "AI Possibilities", href: "/possibilities", playgroundHref: "/playground/atlas" },
-  { index: "03", label: "Business Applications", href: "/applications", playgroundHref: "/playground/applications" },
-  { index: "04", label: "Experience AI", href: "/experience", playgroundHref: "/playground/demos" },
-  { index: "05", label: "Technology & Research", href: "/technology", playgroundHref: "/playground/demos#agent" },
-  { index: "06", label: "Careers", href: "/careers", playgroundHref: "/playground/navigation" },
+  { index: "02", label: "Case Studies", href: "/case-studies", playgroundHref: "/playground/applications" },
+  { index: "03", label: "AI Possibilities", href: "/possibilities", playgroundHref: "/playground/atlas" },
+  { index: "04", label: "Business Applications", href: "/applications", playgroundHref: "/playground/applications" },
+  { index: "05", label: "Experience AI", href: "/experience", playgroundHref: "/playground/demos" },
+  { index: "06", label: "Technology & Research", href: "/technology", playgroundHref: "/playground/demos#agent" },
+  { index: "07", label: "Careers", href: "/careers", playgroundHref: "/playground/navigation" },
 ] as const;
 
 export const ENTRY_COPY = {
@@ -298,3 +299,109 @@ export const CONTACT_COPY = {
   privacyNote:
     "Please do not include confidential business or personal information.",
 } as const;
+
+export type CapabilityCategory =
+  | "All"
+  | "Language & Agents"
+  | "Documents & Data"
+  | "Perception & Voice";
+
+export interface CapabilityEnrichment {
+  category: Exclude<CapabilityCategory, "All">;
+  outcomeLine: string;
+  examples: string[];
+  relatedCaseSlug?: string;
+}
+
+export const CAPABILITY_ENRICHMENT: Record<string, CapabilityEnrichment> = {
+  "generative-ai": {
+    category: "Language & Agents",
+    outcomeLine: "Turn dense information into clear, grounded answers and drafts.",
+    examples: [
+      "Cited policy & SOP assistants",
+      "Executive briefing synthesis",
+      "Plain-language customer explanations",
+    ],
+    relatedCaseSlug: "enterprise-knowledge-grounding",
+  },
+  "agentic-ai": {
+    category: "Language & Agents",
+    outcomeLine: "Coordinate multi-step tasks across tools while keeping people in charge.",
+    examples: [
+      "Parallel research & triage agents",
+      "Draft actions with human approval gates",
+      "Policy-aware workflow routing",
+    ],
+    relatedCaseSlug: "multi-agent-service-operations",
+  },
+  "machine-learning": {
+    category: "Documents & Data",
+    outcomeLine: "Spot reliable patterns inside historical records and signals.",
+    examples: [
+      "Anomaly & exception detection",
+      "Priority & demand forecasting",
+      "Intelligent ticket categorization",
+    ],
+    relatedCaseSlug: "executive-decision-intelligence",
+  },
+  "computer-vision": {
+    category: "Perception & Voice",
+    outcomeLine: "Interpret visual details to support inspection and review.",
+    examples: [
+      "Layout-aware scan inspection",
+      "Quality check assistance",
+      "Visual asset tagging & indexing",
+    ],
+    relatedCaseSlug: "human-supervised-document-triage",
+  },
+  "voice-intelligence": {
+    category: "Perception & Voice",
+    outcomeLine: "Bring natural speech into workflows with clarity and empathy.",
+    examples: [
+      "Call transcription & concise summaries",
+      "Voice-assisted field logging",
+      "Multilingual customer intake",
+    ],
+    relatedCaseSlug: "multi-agent-service-operations",
+  },
+  "document-intelligence": {
+    category: "Documents & Data",
+    outcomeLine: "Transform unstructured invoices, forms, and reports into trusted records.",
+    examples: [
+      "Invoice extraction w/ math checks",
+      "Contract clause highlighting",
+      "Missing-field exception triage",
+    ],
+    relatedCaseSlug: "human-supervised-document-triage",
+  },
+  "data-intelligence": {
+    category: "Documents & Data",
+    outcomeLine: "Replace scattered spreadsheets with explainable operational clarity.",
+    examples: [
+      "Cross-system trend briefings",
+      "Target variance explanations",
+      "Self-serve analytical questions",
+    ],
+    relatedCaseSlug: "executive-decision-intelligence",
+  },
+  "intelligent-automation": {
+    category: "Language & Agents",
+    outcomeLine: "Remove repetitive handoffs across the tools teams already use.",
+    examples: [
+      "Intake-to-approval orchestration",
+      "Cross-app status synchronization",
+      "Structured escalation summaries",
+    ],
+    relatedCaseSlug: "multi-agent-service-operations",
+  },
+  "multimodal-ai": {
+    category: "Perception & Voice",
+    outcomeLine: "Reason smoothly across text, images, tables, and audio together.",
+    examples: [
+      "Visual + text troubleshooting guides",
+      "Diagram & slide deck comprehension",
+      "Rich meeting & document review",
+    ],
+    relatedCaseSlug: "enterprise-knowledge-grounding",
+  },
+};
