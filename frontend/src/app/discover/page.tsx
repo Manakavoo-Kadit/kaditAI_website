@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BreathReveal, CursorAura } from "@/components/editorial/HumanMotion";
-import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { TextReveal } from "@/components/magicui/text-reveal";
 import { BRAND, ENTRY_COPY } from "@/content/site-data";
 
@@ -40,19 +39,14 @@ export default function DiscoverPage() {
       >
         <section
           data-surface="light"
-          className="grid items-center gap-12 lg:grid-cols-12"
+          className="max-w-[960px] space-y-10"
         >
-          <div className="max-w-[960px] space-y-10 lg:col-span-8">
-            <h1 className="text-[clamp(2.4rem,5.4vw,4.6rem)] font-normal leading-[1.03] tracking-[-0.035em]">
-              {ENTRY_COPY.differentStartTitle}
-            </h1>
-            <p className="max-w-[50ch] text-lg leading-relaxed text-[#4c5158] sm:text-xl">
-              {ENTRY_COPY.differentStartBody}
-            </p>
-          </div>
-          <div className="hidden justify-center lg:col-span-4 lg:flex">
-            <FloatingArtifact variant="crystal-shard" accent="terracotta" tone="light" drift={28} className="h-64 w-56" />
-          </div>
+          <h1 className="text-[clamp(2.4rem,5.4vw,4.6rem)] font-normal leading-[1.03] tracking-[-0.035em]">
+            {ENTRY_COPY.differentStartTitle}
+          </h1>
+          <p className="max-w-[50ch] text-lg leading-relaxed text-[#4c5158] sm:text-xl">
+            {ENTRY_COPY.differentStartBody}
+          </p>
         </section>
 
         <section

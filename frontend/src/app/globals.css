@@ -19,19 +19,27 @@
   --color-ink-dark-secondary: #b9bdc4;
   --color-ink-dark-muted: #868c96;
 
-  /* Soft mineral accent (warm-cool calm slate) */
-  --color-mineral-dark: #9db8c9;
-  --color-mineral-light: #35596e;
+  /* Official KADIT.ai brand palette */
+  --color-brand-blue: #02a5e7;        /* Dominant accent — 7.11:1 on #080A0F */
+  --color-brand-green: #5cb947;       /* Supporting accent — 8.00:1 on #080A0F */
+  --color-brand-amber: #f89f1b;       /* Selective emphasis — 9.40:1 on #080A0F */
 
-  /* Muted domain accents (WCAG 2.2 AA tuned on #f5f3ee & #0a0b0e) */
-  --color-cobalt-light: #2d5fa8;
-  --color-cobalt-dark: #7ca6e8;
-  --color-terracotta-light: #b8563a;
-  --color-terracotta-dark: #e49174;
-  --color-sage-light: #3f6d54;
-  --color-sage-dark: #87b99d;
-  --color-amber-light: #965c1d;
-  --color-amber-dark: #e2b071;
+  /* Accessible light-surface text siblings (WCAG 2.2 AA verified on #F5F3EE) */
+  --color-brand-blue-text: #006b97;   /* 5.33:1 on #F5F3EE */
+  --color-brand-green-text: #2e721e;  /* 5.35:1 on #F5F3EE */
+  --color-brand-amber-text: #8f5600;  /* 5.41:1 on #F5F3EE */
+
+  /* Legacy alias mappings kept temporarily until Phase 4 inner-page sweep */
+  --color-mineral-dark: #02a5e7;
+  --color-mineral-light: #006b97;
+  --color-cobalt-light: #006b97;
+  --color-cobalt-dark: #02a5e7;
+  --color-terracotta-light: #8f5600;
+  --color-terracotta-dark: #f89f1b;
+  --color-sage-light: #2e721e;
+  --color-sage-dark: #5cb947;
+  --color-amber-light: #8f5600;
+  --color-amber-dark: #f89f1b;
 
   --font-sans: var(--font-active-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-active-mono), ui-monospace, SFMono-Regular, monospace;
@@ -74,12 +82,12 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #35596e;
+  outline: 2px solid #006b97;
   outline-offset: 3px;
 }
 
 [data-surface="dark"] :focus-visible {
-  outline-color: #9db8c9;
+  outline-color: #02a5e7;
 }
 
 /* Tactile subtle plaster film grain */

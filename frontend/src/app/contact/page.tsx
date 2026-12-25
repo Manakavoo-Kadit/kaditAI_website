@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { CursorAura, MagneticWrap } from "@/components/editorial/HumanMotion";
-import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { CONTACT_COPY } from "@/content/site-data";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "";
@@ -74,9 +73,6 @@ export default function ContactPage() {
             <p className="max-w-[40ch] pt-4 text-xs leading-relaxed text-[#686d75]">
               {CONTACT_COPY.privacyNote}
             </p>
-            <div className="hidden pt-10 lg:block">
-              <FloatingArtifact variant="prism-ring" accent="cobalt" tone="light" drift={20} className="h-44 w-44" />
-            </div>
           </div>
 
           <div className="lg:col-span-7">

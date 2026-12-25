@@ -2,12 +2,11 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { NeuroHeroCanvas } from "@/components/visual/NeuroHeroCanvas";
-import { FloatingArtifact } from "@/components/visual/FloatingArtifact";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { TextReveal } from "@/components/magicui/text-reveal";
 import {
@@ -18,6 +17,8 @@ import {
 } from "@/components/editorial/HumanMotion";
 import { BRAND, ENTRY_COPY } from "@/content/site-data";
 
+// Phase 1 preserves existing chapter layout structure (Phases 2 & 3 replace these!)
+// Only updated brand colors, removed random FloatingArtifact objects, and renamed Demos → AI in Action.
 const DOORWAYS = [
   {
     index: "01",
@@ -27,11 +28,9 @@ const DOORWAYS = [
       "Four detailed walkthroughs showing real architectures, trade-offs, and human sign-off points.",
     href: "/case-studies",
     cta: "Read case studies",
-    accent: "cobalt" as const,
-    artifact: "crystal-shard" as const,
-    tagClass: "text-[#2d5fa8]",
-    hoverBorder: "hover:border-[#2d5fa8]/50",
-    dotClass: "bg-[#2d5fa8]",
+    tagClass: "text-[#006b97]",
+    hoverBorder: "hover:border-[#02a5e7]/55",
+    dotClass: "bg-[#02a5e7]",
   },
   {
     index: "02",
@@ -41,25 +40,21 @@ const DOORWAYS = [
       "Filterable problem-to-solution guides linking each capability directly to real scenarios.",
     href: "/possibilities",
     cta: "Explore capabilities",
-    accent: "terracotta" as const,
-    artifact: "orbital-triad" as const,
-    tagClass: "text-[#b8563a]",
-    hoverBorder: "hover:border-[#b8563a]/50",
-    dotClass: "bg-[#b8563a]",
+    tagClass: "text-[#2e721e]",
+    hoverBorder: "hover:border-[#5cb947]/55",
+    dotClass: "bg-[#5cb947]",
   },
   {
     index: "03",
-    label: "Demos",
-    title: "Five automated visual demonstrations",
+    label: "AI in Action",
+    title: "Five automated visual illustrations",
     description:
-      "Watch parallel agent orchestration, 3-turn grounded chat, document scanning, and more.",
-    href: "/experience",
-    cta: "Watch demonstrations",
-    accent: "sage" as const,
-    artifact: "prism-ring" as const,
-    tagClass: "text-[#3f6d54]",
-    hoverBorder: "hover:border-[#3f6d54]/50",
-    dotClass: "bg-[#3f6d54]",
+      "Explore parallel agent orchestration, 3-turn grounded chat, document scanning, and more.",
+    href: "/ai-in-action",
+    cta: "Explore AI in Action",
+    tagClass: "text-[#8f5600]",
+    hoverBorder: "hover:border-[#f89f1b]/55",
+    dotClass: "bg-[#f89f1b]",
   },
 ];
 
@@ -81,7 +76,7 @@ export function HomeExperience() {
       <CursorAura tone="dark" />
 
       <main id="main-content">
-        {/* 1. Ultra-Crisp Paper Shaders NeuroNoise Hero — 6 Words + 1 CTA */}
+        {/* 1. Preserved NeuroNoise Hero — exact composition, Phase 1 brand recoloring & CTA */}
         <section
           ref={heroRef}
           data-surface="dark"
@@ -111,12 +106,12 @@ export function HomeExperience() {
             >
               <MagneticWrap>
                 <Link
-                  href="/experience"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#f4f2ec] px-8 py-4 text-sm font-medium text-[#080a0f] transition-colors hover:bg-[#e49174]"
+                  href="/ai-in-action"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#f4f2ec] px-8 py-4 text-sm font-medium text-[#080a0f] transition-colors hover:bg-[#02a5e7]"
                 >
-                  <span>Explore demos</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  <span>Explore AI in Action</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={1.5}
                   />
                 </Link>
@@ -135,30 +130,18 @@ export function HomeExperience() {
           </div>
         </section>
 
-        {/* 2. Serene Editorial Breath w/ Floating Interactive Optical Lens */}
+        {/* 2. Editorial identity breath (random decorative object removed) */}
         <section
           data-surface="light"
-          className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 py-28 sm:px-8 md:py-36 lg:grid-cols-12 lg:px-14 lg:py-44"
+          className="relative mx-auto max-w-[1440px] px-5 py-28 sm:px-8 md:py-36 lg:px-14 lg:py-44"
         >
-          <div className="lg:col-span-8">
-            <TextReveal
-              text={ENTRY_COPY.identityReveal}
-              className="max-w-[24ch] text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.14] tracking-[-0.032em] text-[#141518]"
-            />
-          </div>
-
-          <div className="flex justify-center lg:col-span-4 lg:justify-end">
-            <FloatingArtifact
-              variant="optical-lens"
-              accent="cobalt"
-              tone="light"
-              drift={34}
-              className="h-44 w-44 sm:h-56 sm:w-56"
-            />
-          </div>
+          <TextReveal
+            text={ENTRY_COPY.identityReveal}
+            className="max-w-[24ch] text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.14] tracking-[-0.032em] text-[#141518]"
+          />
         </section>
 
-        {/* 3. Zero-Duplication Three Doorways — Domain Colored */}
+        {/* 3. Three Doorways (preserved structure for Phase 1; redesigned in Phases 2–3) */}
         <section
           data-surface="light"
           className="mx-auto max-w-[1440px] px-5 pb-28 sm:px-8 md:pb-36 lg:px-14"
@@ -169,24 +152,14 @@ export function HomeExperience() {
                 <Link href={door.href} className="block h-full">
                   <PointerSheenCard
                     tone="light"
-                    className={`flex h-full min-h-[380px] flex-col justify-between rounded-[26px] border border-black/10 bg-[#fdfcfa] p-7 transition-all duration-300 hover:-translate-y-1 ${door.hoverBorder} sm:p-8`}
+                    className={`flex h-full min-h-[300px] flex-col justify-between rounded-[26px] border border-black/10 bg-[#fdfcfa] p-7 transition-all duration-300 hover:-translate-y-1 ${door.hoverBorder} sm:p-8`}
                   >
-                    <div className="flex items-start justify-between">
-                      <span
-                        className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${door.tagClass}`}
-                      >
-                        <span className={`h-1.5 w-1.5 rounded-full ${door.dotClass}`} />
-                        {door.index} · {door.label}
-                      </span>
-
-                      <FloatingArtifact
-                        variant={door.artifact}
-                        accent={door.accent}
-                        tone="light"
-                        drift={14}
-                        className="h-24 w-24 shrink-0"
-                      />
-                    </div>
+                    <span
+                      className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${door.tagClass}`}
+                    >
+                      <span className={`h-1.5 w-1.5 rounded-full ${door.dotClass}`} />
+                      {door.index} · {door.label}
+                    </span>
 
                     <div className="mt-10 space-y-3">
                       <h2 className="text-2xl font-normal leading-snug tracking-[-0.025em] text-[#141518] sm:text-[28px]">
@@ -210,7 +183,6 @@ export function HomeExperience() {
           </div>
         </section>
 
-        {/* 4. Minimalist Quiet Margin Note (No repeated content!) */}
         <section
           data-surface="light"
           className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-10 border-t border-black/10 px-5 py-20 sm:flex-row sm:px-8 lg:px-14 lg:py-24"
@@ -221,7 +193,7 @@ export function HomeExperience() {
           </p>
           <Link
             href="/discover"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-medium text-[#141518] transition-colors hover:border-[#b8563a] hover:text-[#b8563a]"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-medium text-[#141518] transition-colors hover:border-[#006b97] hover:text-[#006b97]"
           >
             <span>Our perspective</span>
             <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />

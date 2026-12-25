@@ -14,10 +14,10 @@ export const BRAND = {
 
 export const NAV_ITEMS = [
   { index: "01", label: "Discover", href: "/discover", playgroundHref: "/playground/transitions" },
-  { index: "02", label: "Case Studies", href: "/case-studies", playgroundHref: "/playground/applications" },
-  { index: "03", label: "AI Possibilities", href: "/possibilities", playgroundHref: "/playground/atlas" },
-  { index: "04", label: "Business Applications", href: "/applications", playgroundHref: "/playground/applications" },
-  { index: "05", label: "Experience AI", href: "/experience", playgroundHref: "/playground/demos" },
+  { index: "02", label: "Work", href: "/case-studies", playgroundHref: "/playground/applications" },
+  { index: "03", label: "Capabilities", href: "/possibilities", playgroundHref: "/playground/atlas" },
+  { index: "04", label: "AI in Action", href: "/ai-in-action", playgroundHref: "/playground/demos" },
+  { index: "05", label: "Applications", href: "/applications", playgroundHref: "/playground/applications" },
   { index: "06", label: "Technology & Research", href: "/technology", playgroundHref: "/playground/demos#agent" },
   { index: "07", label: "Careers", href: "/careers", playgroundHref: "/playground/navigation" },
 ] as const;
