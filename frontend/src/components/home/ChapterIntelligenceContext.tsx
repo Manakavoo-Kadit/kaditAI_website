@@ -32,7 +32,11 @@ const ACCENT_LABEL: Record<"blue" | "green" | "amber", string> = {
   amber: "text-[#8f5600]",
 };
 
-export function ChapterIntelligenceContext() {
+export function ChapterIntelligenceContext({
+  embedded = false,
+}: {
+  embedded?: boolean;
+} = {}) {
   const [selectedId, setSelectedId] = useState<ScenarioVisualId>("healthcare");
   const portalRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion() ?? false;
@@ -66,13 +70,20 @@ export function ChapterIntelligenceContext() {
       aria-labelledby="ch04-heading"
       className="relative bg-[#f5f3ee] text-[#141518]"
     >
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-24 sm:px-8 lg:px-14 lg:pt-28 lg:pb-28">
+      <div
+        className={cn(
+          "mx-auto max-w-[1440px]",
+          embedded
+            ? "border-t border-black/10 pt-20 pb-8 lg:pt-24"
+            : "px-5 pt-20 pb-24 sm:px-8 lg:px-14 lg:pt-28 lg:pb-28"
+        )}
+      >
         {/* Heading */}
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-[700px] space-y-3">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#2e721e]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#5cb947]" />
-              {CH04_COPY.eyebrow}
+              {embedded ? "Industries & Business Functions" : CH04_COPY.eyebrow}
             </p>
             <h2
               id="ch04-heading"
@@ -253,23 +264,25 @@ export function ChapterIntelligenceContext() {
         <p className="mt-10 text-xs text-[#686d75]">{CH04_COPY.honestyNote}</p>
       </div>
 
-      {/* Ch 04 → Ch 05 continuity: alabaster gently deepens inward to obsidian */}
-      <div
-        ref={portalRef}
-        aria-hidden="true"
-        className="relative flex h-28 w-full flex-col items-center justify-center overflow-hidden sm:h-36"
-        style={{
-          background:
-            "linear-gradient(180deg, #f5f3ee 0%, #dedbd3 22%, #1d222b 68%, #080a0f 100%)",
-        }}
-      >
-        <div className="relative h-full w-px bg-white/15">
-          <motion.div
-            style={prefersReduced ? { scaleY: 1 } : { scaleY: lineScaleY }}
-            className="h-full w-px origin-top bg-gradient-to-b from-[#02a5e7] via-[#02a5e7]/80 to-transparent"
-          />
+      {/* Ch 04 → Ch 05 continuity (omitted when embedded on /possibilities) */}
+      {!embedded && (
+        <div
+          ref={portalRef}
+          aria-hidden="true"
+          className="relative flex h-28 w-full flex-col items-center justify-center overflow-hidden sm:h-36"
+          style={{
+            background:
+              "linear-gradient(180deg, #f5f3ee 0%, #dedbd3 22%, #1d222b 68%, #080a0f 100%)",
+          }}
+        >
+          <div className="relative h-full w-px bg-white/15">
+            <motion.div
+              style={prefersReduced ? { scaleY: 1 } : { scaleY: lineScaleY }}
+              className="h-full w-px origin-top bg-gradient-to-b from-[#02a5e7] via-[#02a5e7]/80 to-transparent"
+            />
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

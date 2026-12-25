@@ -2,6 +2,7 @@ import React from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PossibilitiesMonograph } from "@/components/atlas/PossibilitiesMonograph";
+import { ChapterIntelligenceContext } from "@/components/home/ChapterIntelligenceContext";
 import { BreathReveal, CursorAura } from "@/components/editorial/HumanMotion";
 import { AI_POSSIBILITIES_INTRO } from "@/content/site-data";
 
@@ -35,6 +36,10 @@ export default function PossibilitiesPage() {
         <BreathReveal className="mt-14">
           <PossibilitiesMonograph />
         </BreathReveal>
+
+        <div className="mt-20">
+          <ChapterIntelligenceContext embedded />
+        </div>
       </main>
 
       <SiteFooter />

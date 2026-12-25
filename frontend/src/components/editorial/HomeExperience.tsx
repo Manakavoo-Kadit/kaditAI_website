@@ -11,15 +11,9 @@ import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { CursorAura, MagneticWrap } from "@/components/editorial/HumanMotion";
 import { ChapterWhatIf } from "@/components/home/ChapterWhatIf";
 import { ChapterComplexityClarity } from "@/components/home/ChapterComplexityClarity";
-import { ChapterIntelligenceContext } from "@/components/home/ChapterIntelligenceContext";
+import { ChapterMinimalStack } from "@/components/home/ChapterMinimalStack";
+import { ChapterMinimalClosing } from "@/components/home/ChapterMinimalClosing";
 import { BRAND } from "@/content/site-data";
-
-const CONTINUE_LINKS = [
-  { label: "Case studies", href: "/case-studies", accent: "hover:text-[#02a5e7]" },
-  { label: "Capabilities", href: "/possibilities", accent: "hover:text-[#5cb947]" },
-  { label: "AI in Action", href: "/ai-in-action", accent: "hover:text-[#f89f1b]" },
-  { label: "Discover KADIT", href: "/discover", accent: "hover:text-[#02a5e7]" },
-];
 
 export function HomeExperience() {
   const heroRef = useRef<HTMLElement>(null);
@@ -39,7 +33,7 @@ export function HomeExperience() {
       <CursorAura tone="dark" />
 
       <main id="main-content">
-        {/* Chapter 01 — Preserved NeuroNoise Hero (approved Phase 1 composition & colors) */}
+        {/* Hero — Preserved NeuroNoise composition, brand colors & single CTA */}
         <section
           ref={heroRef}
           data-surface="dark"
@@ -93,40 +87,17 @@ export function HomeExperience() {
           </div>
         </section>
 
-        {/* Chapter 02 — What if? (Signal descent → bespoke artifact transforms → alabaster expansion) */}
+        {/* Section 01 — Minimal auto-cycling What if? */}
         <ChapterWhatIf />
 
-        {/* Chapter 03 — From complexity to clarity (Sticky document morph → approval horizon rail) */}
+        {/* Section 02 — Super-motion minimal UI From complexity to clarity */}
         <ChapterComplexityClarity />
 
-        {/* Chapter 04 — Intelligence in context (Industries vs Functions → depth portal to obsidian) */}
-        <ChapterIntelligenceContext />
+        {/* Section 03 — Minimal 6-layer architecture strata */}
+        <ChapterMinimalStack />
 
-        {/* Transitional bridge strip until Chapters 05–07 are added in Phase 3 */}
-        <section
-          data-surface="dark"
-          aria-label="Explore further"
-          className="border-b border-white/10 bg-[#080a0f] text-[#f4f2ec]"
-        >
-          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center lg:px-14">
-            <p className="max-w-[38ch] text-sm leading-relaxed text-[#b9bdc4]">
-              Ready to go deeper? Explore system blueprints, nine AI domains,
-              or illustrative walkthroughs while Chapters 05–07 arrive next.
-            </p>
-            <nav aria-label="Secondary quick links" className="flex flex-wrap gap-6 text-sm text-[#f4f2ec]">
-              {CONTINUE_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`inline-flex items-center gap-1 transition-colors ${item.accent}`}
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </section>
+        {/* Section 04 — Minimal Explore · Engineer · Solve breath */}
+        <ChapterMinimalClosing />
       </main>
 
       <SiteFooter />
