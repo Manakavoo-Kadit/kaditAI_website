@@ -77,7 +77,7 @@ function ShowcaseFrame({
             {title}
           </h3>
           <p className="mt-0.5 text-xs text-[#868c96]">
-            {caption} · Simulated demonstration
+            {caption} · Illustrative walkthrough
           </p>
         </div>
 

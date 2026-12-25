@@ -274,10 +274,10 @@ export function CapabilitiesOrbitExplorer({
           </p>
           {selected.relatedDemoId && (
             <Link
-              href="/experience"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs uppercase tracking-[0.06em] text-[#f4f3ef] transition-colors hover:border-[#8baec4] hover:text-[#8baec4]"
+              href={`/ai-in-action#${selected.relatedDemoId}`}
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-xs uppercase tracking-[0.06em] text-[#f4f2ec] transition-colors hover:border-[#02a5e7] hover:text-[#02a5e7]"
             >
-              Watch demonstration
+              See it in AI in Action
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
             </Link>
           )}

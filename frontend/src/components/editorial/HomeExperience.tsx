@@ -8,54 +8,17 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { NeuroHeroCanvas } from "@/components/visual/NeuroHeroCanvas";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
-import { TextReveal } from "@/components/magicui/text-reveal";
-import {
-  BreathReveal,
-  CursorAura,
-  MagneticWrap,
-  PointerSheenCard,
-} from "@/components/editorial/HumanMotion";
-import { BRAND, ENTRY_COPY } from "@/content/site-data";
+import { CursorAura, MagneticWrap } from "@/components/editorial/HumanMotion";
+import { ChapterWhatIf } from "@/components/home/ChapterWhatIf";
+import { ChapterComplexityClarity } from "@/components/home/ChapterComplexityClarity";
+import { ChapterIntelligenceContext } from "@/components/home/ChapterIntelligenceContext";
+import { BRAND } from "@/content/site-data";
 
-// Phase 1 preserves existing chapter layout structure (Phases 2 & 3 replace these!)
-// Only updated brand colors, removed random FloatingArtifact objects, and renamed Demos → AI in Action.
-const DOORWAYS = [
-  {
-    index: "01",
-    label: "Work",
-    title: "System blueprints & case studies",
-    description:
-      "Four detailed walkthroughs showing real architectures, trade-offs, and human sign-off points.",
-    href: "/case-studies",
-    cta: "Read case studies",
-    tagClass: "text-[#006b97]",
-    hoverBorder: "hover:border-[#02a5e7]/55",
-    dotClass: "bg-[#02a5e7]",
-  },
-  {
-    index: "02",
-    label: "Capabilities",
-    title: "Nine AI domains, framed by outcomes",
-    description:
-      "Filterable problem-to-solution guides linking each capability directly to real scenarios.",
-    href: "/possibilities",
-    cta: "Explore capabilities",
-    tagClass: "text-[#2e721e]",
-    hoverBorder: "hover:border-[#5cb947]/55",
-    dotClass: "bg-[#5cb947]",
-  },
-  {
-    index: "03",
-    label: "AI in Action",
-    title: "Five automated visual illustrations",
-    description:
-      "Explore parallel agent orchestration, 3-turn grounded chat, document scanning, and more.",
-    href: "/ai-in-action",
-    cta: "Explore AI in Action",
-    tagClass: "text-[#8f5600]",
-    hoverBorder: "hover:border-[#f89f1b]/55",
-    dotClass: "bg-[#f89f1b]",
-  },
+const CONTINUE_LINKS = [
+  { label: "Case studies", href: "/case-studies", accent: "hover:text-[#02a5e7]" },
+  { label: "Capabilities", href: "/possibilities", accent: "hover:text-[#5cb947]" },
+  { label: "AI in Action", href: "/ai-in-action", accent: "hover:text-[#f89f1b]" },
+  { label: "Discover KADIT", href: "/discover", accent: "hover:text-[#02a5e7]" },
 ];
 
 export function HomeExperience() {
@@ -71,12 +34,12 @@ export function HomeExperience() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.14]);
 
   return (
-    <div className="relative min-h-screen bg-[#f5f3ee] text-[#141518]">
+    <div className="relative min-h-screen bg-[#080a0f] text-[#141518]">
       <SiteHeader defaultPolarity="dark" />
       <CursorAura tone="dark" />
 
       <main id="main-content">
-        {/* 1. Preserved NeuroNoise Hero — exact composition, Phase 1 brand recoloring & CTA */}
+        {/* Chapter 01 — Preserved NeuroNoise Hero (approved Phase 1 composition & colors) */}
         <section
           ref={heroRef}
           data-surface="dark"
@@ -130,74 +93,39 @@ export function HomeExperience() {
           </div>
         </section>
 
-        {/* 2. Editorial identity breath (random decorative object removed) */}
+        {/* Chapter 02 — What if? (Signal descent → bespoke artifact transforms → alabaster expansion) */}
+        <ChapterWhatIf />
+
+        {/* Chapter 03 — From complexity to clarity (Sticky document morph → approval horizon rail) */}
+        <ChapterComplexityClarity />
+
+        {/* Chapter 04 — Intelligence in context (Industries vs Functions → depth portal to obsidian) */}
+        <ChapterIntelligenceContext />
+
+        {/* Transitional bridge strip until Chapters 05–07 are added in Phase 3 */}
         <section
-          data-surface="light"
-          className="relative mx-auto max-w-[1440px] px-5 py-28 sm:px-8 md:py-36 lg:px-14 lg:py-44"
+          data-surface="dark"
+          aria-label="Explore further"
+          className="border-b border-white/10 bg-[#080a0f] text-[#f4f2ec]"
         >
-          <TextReveal
-            text={ENTRY_COPY.identityReveal}
-            className="max-w-[24ch] text-[clamp(1.85rem,4vw,3.5rem)] leading-[1.14] tracking-[-0.032em] text-[#141518]"
-          />
-        </section>
-
-        {/* 3. Three Doorways (preserved structure for Phase 1; redesigned in Phases 2–3) */}
-        <section
-          data-surface="light"
-          className="mx-auto max-w-[1440px] px-5 pb-28 sm:px-8 md:pb-36 lg:px-14"
-        >
-          <div className="grid gap-6 border-t border-black/10 pt-14 lg:grid-cols-3">
-            {DOORWAYS.map((door, i) => (
-              <BreathReveal key={door.href} delay={i * 0.08}>
-                <Link href={door.href} className="block h-full">
-                  <PointerSheenCard
-                    tone="light"
-                    className={`flex h-full min-h-[300px] flex-col justify-between rounded-[26px] border border-black/10 bg-[#fdfcfa] p-7 transition-all duration-300 hover:-translate-y-1 ${door.hoverBorder} sm:p-8`}
-                  >
-                    <span
-                      className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] ${door.tagClass}`}
-                    >
-                      <span className={`h-1.5 w-1.5 rounded-full ${door.dotClass}`} />
-                      {door.index} · {door.label}
-                    </span>
-
-                    <div className="mt-10 space-y-3">
-                      <h2 className="text-2xl font-normal leading-snug tracking-[-0.025em] text-[#141518] sm:text-[28px]">
-                        {door.title}
-                      </h2>
-                      <p className="text-sm leading-relaxed text-[#4c5158]">
-                        {door.description}
-                      </p>
-                    </div>
-
-                    <div
-                      className={`mt-8 flex items-center justify-between border-t border-black/[0.08] pt-4 text-sm font-medium ${door.tagClass}`}
-                    >
-                      <span>{door.cta}</span>
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </div>
-                  </PointerSheenCard>
+          <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center lg:px-14">
+            <p className="max-w-[38ch] text-sm leading-relaxed text-[#b9bdc4]">
+              Ready to go deeper? Explore system blueprints, nine AI domains,
+              or illustrative walkthroughs while Chapters 05–07 arrive next.
+            </p>
+            <nav aria-label="Secondary quick links" className="flex flex-wrap gap-6 text-sm text-[#f4f2ec]">
+              {CONTINUE_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex items-center gap-1 transition-colors ${item.accent}`}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" strokeWidth={1.6} />
                 </Link>
-              </BreathReveal>
-            ))}
+              ))}
+            </nav>
           </div>
-        </section>
-
-        <section
-          data-surface="light"
-          className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-10 border-t border-black/10 px-5 py-20 sm:flex-row sm:px-8 lg:px-14 lg:py-24"
-        >
-          <p className="max-w-[36ch] text-xl font-normal leading-snug tracking-[-0.02em] text-[#141518] sm:text-2xl">
-            Every system starts by understanding your real requirements — never
-            technology for its own sake.
-          </p>
-          <Link
-            href="/discover"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-black/15 px-6 py-3 text-sm font-medium text-[#141518] transition-colors hover:border-[#006b97] hover:text-[#006b97]"
-          >
-            <span>Our perspective</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-          </Link>
         </section>
       </main>
 

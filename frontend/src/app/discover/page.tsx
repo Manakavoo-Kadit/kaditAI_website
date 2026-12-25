@@ -19,7 +19,7 @@ const PRINCIPLES = [
   },
   {
     title: "Evidence over hype",
-    body: "We prefer grounded citations, deterministic checks, and honest limits over dazzling demos that fall apart in daily work.",
+    body: "We prefer grounded citations, deterministic checks, and honest limits over flashy prototypes that fall apart in daily work.",
   },
   {
     title: "Simplicity lasts",

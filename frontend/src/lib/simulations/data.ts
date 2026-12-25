@@ -165,7 +165,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
   {
     id: "inv-missing",
     title: "Sample Invoice #INV-2088 (Missing PO Flag)",
-    vendor: "Helios Freight Demo Co.",
+    vendor: "Helios Freight Sample Co.",
     invoiceNo: "INV-2088",
     date: "2026-11-28",
     dueDate: "PO Required",
@@ -183,7 +183,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
       {
         id: "m-vendor",
         label: "Vendor Name",
-        value: "Helios Freight Demo Co.",
+        value: "Helios Freight Sample Co.",
         status: "verified",
         box: { top: 8, left: 6, width: 52, height: 10 },
       },

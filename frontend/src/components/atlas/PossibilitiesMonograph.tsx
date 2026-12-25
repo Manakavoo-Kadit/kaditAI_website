@@ -367,10 +367,10 @@ export function PossibilitiesMonograph() {
                       )}
                       {item.relatedDemoId && (
                         <Link
-                          href={`/experience#${item.relatedDemoId}`}
-                          className="text-xs font-medium text-[#141518] transition-colors hover:text-[#35596e]"
+                          href={`/ai-in-action#${item.relatedDemoId}`}
+                          className="text-xs font-medium text-[#141518] transition-colors hover:text-[#006b97]"
                         >
-                          Watch demo
+                          See in Action
                         </Link>
                       )}
                     </div>

@@ -66,12 +66,12 @@ function AnimatedScenarioStage({ scenario }: { scenario: BusinessScenario }) {
         <Link
           href={
             scenario.targetDemoId
-              ? `/experience#${scenario.targetDemoId}`
+              ? `/ai-in-action#${scenario.targetDemoId}`
               : "/contact"
           }
-          className="inline-flex items-center gap-1.5 text-xs text-[#f4f2ec] transition-colors hover:text-[#9db8c9]"
+          className="inline-flex items-center gap-1.5 text-xs text-[#f4f2ec] transition-colors hover:text-[#02a5e7]"
         >
-          Watch demo
+          See in Action
           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
         </Link>
       </div>
@@ -147,10 +147,10 @@ export function StickyBusinessStorytelling({
                 <Link
                   href={
                     scenario.targetDemoId
-                      ? `/experience#${scenario.targetDemoId}`
+                      ? `/ai-in-action#${scenario.targetDemoId}`
                       : "/contact"
                   }
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#35596e] transition-colors hover:text-[#141518]"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#006b97] transition-colors hover:text-[#141518]"
                 >
                   <span>{scenario.actionLabel}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
