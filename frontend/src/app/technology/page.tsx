@@ -34,6 +34,7 @@ const TOPIC_NOTES: Record<string, string> = {
 export default function TechnologyPage() {
   const prefersReduced = useReducedMotion();
   const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const r0 = useRef<HTMLDivElement>(null);
   const r1 = useRef<HTMLDivElement>(null);
@@ -41,11 +42,18 @@ export default function TechnologyPage() {
   const r3 = useRef<HTMLDivElement>(null);
   const refs = [r0, r1, r2, r3];
 
+  const STEP_DETAILS = [
+    "Ingest approved documents, tickets, and API schemas with ownership and revision dates attached.",
+    "Filter candidate context by user permissions before retrieval — never after generation.",
+    "Coordinate bounded read-only tool calls, retries, and structured schema validation.",
+    "Evaluate groundedness and pause consequential actions behind accountable human approval.",
+  ];
+
   useEffect(() => {
-    if (prefersReduced) return;
-    const id = window.setInterval(() => setStep((s) => (s + 1) % 4), 1650);
+    if (prefersReduced || paused) return;
+    const id = window.setInterval(() => setStep((s) => (s + 1) % 4), 1900);
     return () => window.clearInterval(id);
-  }, [prefersReduced]);
+  }, [prefersReduced, paused]);
 
   return (
     <div className="min-h-screen bg-[#f5f3ee] text-[#141518]">
@@ -74,8 +82,8 @@ export default function TechnologyPage() {
           >
             <DotPattern className="text-white/[0.06]" width={26} height={26} cr={0.8} />
             <div className="relative z-10 mb-8 flex flex-wrap items-center justify-between gap-2 text-xs text-[#868c96]">
-              <span>Illustrative conceptual architecture</span>
-              <span className="text-[#9db8c9]">Human-supervised by design</span>
+              <span>Interactive architecture · Click any stage to inspect</span>
+              <span className="text-[#02a5e7]">Human-supervised by design</span>
             </div>
 
             <div
@@ -91,32 +99,55 @@ export default function TechnologyPage() {
                     animate={{
                       borderColor:
                         i === 3 && current
-                          ? "rgba(126,194,164,0.75)"
+                          ? "rgba(92,185,71,0.75)"
                           : current
-                            ? "rgba(157,184,201,0.8)"
+                            ? "rgba(2,165,231,0.85)"
                             : i < step
-                              ? "rgba(157,184,201,0.3)"
+                              ? "rgba(2,165,231,0.3)"
                               : "rgba(255,255,255,0.12)",
-                      backgroundColor: current ? "#15202a" : "#11151b",
+                      backgroundColor: current ? "#0d1a26" : "#101319",
                       scale: current ? 1.03 : 1,
                     }}
-                    transition={{ duration: 0.4 }}
-                    className="relative z-10 rounded-2xl border p-5 text-center"
+                    transition={{ duration: 0.35 }}
+                    className="relative z-10 rounded-2xl border text-center"
                   >
-                    <p className="text-base font-medium tracking-[-0.015em]">
-                      {node.title}
-                    </p>
-                    <p className="mt-1 text-xs text-[#9fa5ae]">{node.sub}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setStep(i);
+                        setPaused(true);
+                      }}
+                      className="w-full p-5 cursor-pointer"
+                    >
+                      <p className="font-mono text-[10px] text-[#686d75]">0{i + 1}</p>
+                      <p className="mt-1 text-base font-medium tracking-[-0.015em] text-[#f4f2ec]">
+                        {node.title}
+                      </p>
+                      <p className="mt-1 text-xs text-[#868c96]">{node.sub}</p>
+                    </button>
                   </motion.div>
                 );
               })}
 
               <div className="hidden md:block">
-                <AnimatedBeam containerRef={containerRef} fromRef={r0} toRef={r1} active={step >= 1} reducedMotion={Boolean(prefersReduced)} />
-                <AnimatedBeam containerRef={containerRef} fromRef={r1} toRef={r2} delay={0.35} active={step >= 2} reducedMotion={Boolean(prefersReduced)} />
-                <AnimatedBeam containerRef={containerRef} fromRef={r2} toRef={r3} delay={0.7} active={step >= 3} gradientStartColor="#7ec2a4" gradientStopColor="#f4f2ec" reducedMotion={Boolean(prefersReduced)} />
+                <AnimatedBeam containerRef={containerRef} fromRef={r0} toRef={r1} active={step >= 1} gradientStartColor="#02a5e7" gradientStopColor="#02a5e7" reducedMotion={Boolean(prefersReduced)} />
+                <AnimatedBeam containerRef={containerRef} fromRef={r1} toRef={r2} delay={0.3} active={step >= 2} gradientStartColor="#02a5e7" gradientStopColor="#02a5e7" reducedMotion={Boolean(prefersReduced)} />
+                <AnimatedBeam containerRef={containerRef} fromRef={r2} toRef={r3} delay={0.6} active={step >= 3} gradientStartColor="#02a5e7" gradientStopColor="#5cb947" reducedMotion={Boolean(prefersReduced)} />
               </div>
             </div>
+
+            <motion.p
+              key={step}
+              initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28 }}
+              className="relative z-10 mt-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm text-[#d2d5da]"
+            >
+              <span className="mr-2 font-mono text-[11px] text-[#02a5e7]">
+                0{step + 1} · {NODES[step].title}:
+              </span>
+              {STEP_DETAILS[step]}
+            </motion.p>
           </div>
         </BreathReveal>
 
@@ -128,7 +159,7 @@ export default function TechnologyPage() {
               delay={i * 0.05}
               className="rounded-[22px] border border-black/10 bg-[#fdfcfa] p-7"
             >
-              <span className="font-mono text-xs text-[#35596e]">0{i + 1}</span>
+              <span className="font-mono text-xs text-[#006b97]">0{i + 1}</span>
               <h2 className="mt-3 text-xl font-medium tracking-[-0.015em]">
                 {topic}
               </h2>

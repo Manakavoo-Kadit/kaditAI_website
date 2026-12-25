@@ -161,7 +161,7 @@ export const CH04_COPY = {
   heading: "Intelligence in context.",
   lead: "Explore how AI adapts differently to regulated industries and everyday business functions.",
   honestyNote:
-    "Illustrative scenarios showing how systems are framed — not deployed client projects or measured results.",
+    "",
 } as const;
 
 export const MINIMAL_ARCH_LAYERS = [

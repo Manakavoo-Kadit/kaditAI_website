@@ -106,7 +106,7 @@ export default function DiscoverPage() {
             data-surface="dark"
             className="rounded-[26px] bg-[#0a0b0e] p-8 text-[#f4f2ec] sm:p-12"
           >
-            <p className="text-xs uppercase tracking-[0.08em] text-[#9db8c9]">
+            <p className="text-xs uppercase tracking-[0.08em] text-[#02a5e7]">
               A quiet promise
             </p>
             <h2 className="mt-4 max-w-[22ch] text-2xl font-normal leading-snug tracking-[-0.025em] sm:text-4xl">
@@ -129,7 +129,7 @@ export default function DiscoverPage() {
           </p>
           <Link
             href="/case-studies"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-[#141518] px-7 py-3.5 text-sm font-medium text-[#f5f3ee] transition-colors hover:bg-[#35596e]"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-[#141518] px-7 py-3.5 text-sm font-medium text-[#f5f3ee] transition-colors hover:bg-[#006b97]"
           >
             <span>Explore case studies</span>
             <ArrowRight

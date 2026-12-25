@@ -37,7 +37,7 @@ function CapabilityVisual({ id }: { id: string }) {
             style={{ width: `${w * 100}%` }}
             className={cn(
               "h-1.5 rounded-full origin-left",
-              i === 1 ? "bg-[#9db8c9]" : "bg-white/30"
+              i === 1 ? "bg-[#02a5e7]" : "bg-white/30"
             )}
           />
         ))}
@@ -56,7 +56,7 @@ function CapabilityVisual({ id }: { id: string }) {
             transition={{ duration: 2.6, delay: n * 0.55, repeat: Infinity }}
             className={cn(
               "relative z-10 h-3 w-3 rounded-full border",
-              n === 3 ? "border-[#7ec2a4] bg-[#7ec2a4]/30" : "border-[#9db8c9] bg-[#9db8c9]/25"
+              n === 3 ? "border-[#7ec2a4] bg-[#7ec2a4]/30" : "border-[#02a5e7] bg-[#02a5e7]/25"
             )}
           />
         ))}
@@ -69,7 +69,7 @@ function CapabilityVisual({ id }: { id: string }) {
       <svg viewBox="0 0 180 64" className="h-20 w-full" fill="none">
         <motion.path
           d="M 8 50 Q 45 48, 72 30 T 130 22 T 172 10"
-          stroke="#9db8c9"
+          stroke="#02a5e7"
           strokeWidth="1.5"
           initial={{ pathLength: reduce ? 1 : 0.2, opacity: 0.4 }}
           animate={reduce ? undefined : { pathLength: [0.2, 1, 1], opacity: [0.4, 1, 0.5] }}
@@ -91,14 +91,14 @@ function CapabilityVisual({ id }: { id: string }) {
     return (
       <div className="relative flex h-20 w-full items-center justify-center">
         <div className="relative h-14 w-24 rounded-lg border border-white/20">
-          <span className="absolute -top-0.5 -left-0.5 h-3 w-3 border-t-2 border-l-2 border-[#9db8c9]" />
-          <span className="absolute -top-0.5 -right-0.5 h-3 w-3 border-t-2 border-r-2 border-[#9db8c9]" />
-          <span className="absolute -bottom-0.5 -left-0.5 h-3 w-3 border-b-2 border-l-2 border-[#9db8c9]" />
-          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 border-b-2 border-r-2 border-[#9db8c9]" />
+          <span className="absolute -top-0.5 -left-0.5 h-3 w-3 border-t-2 border-l-2 border-[#02a5e7]" />
+          <span className="absolute -top-0.5 -right-0.5 h-3 w-3 border-t-2 border-r-2 border-[#02a5e7]" />
+          <span className="absolute -bottom-0.5 -left-0.5 h-3 w-3 border-b-2 border-l-2 border-[#02a5e7]" />
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 border-b-2 border-r-2 border-[#02a5e7]" />
           <motion.div
             animate={reduce ? { top: "50%" } : { top: ["12%", "84%", "12%"] }}
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-1 left-1 h-px bg-[#9db8c9]"
+            className="absolute right-1 left-1 h-px bg-[#02a5e7]"
           />
         </div>
       </div>
@@ -121,7 +121,7 @@ function CapabilityVisual({ id }: { id: string }) {
             }}
             className={cn(
               "w-1 rounded-full",
-              i === 3 || i === 5 ? "bg-[#9db8c9]" : "bg-white/35"
+              i === 3 || i === 5 ? "bg-[#02a5e7]" : "bg-white/35"
             )}
           />
         ))}
@@ -142,10 +142,10 @@ function CapabilityVisual({ id }: { id: string }) {
         <motion.div
           animate={reduce ? undefined : { x: [0, 4, 0] }}
           transition={{ duration: 2.2, repeat: Infinity }}
-          className="h-px w-6 bg-[#9db8c9]"
+          className="h-px w-6 bg-[#02a5e7]"
         />
         <div className="space-y-1.5">
-          <div className="h-2 w-12 rounded-full bg-[#9db8c9]/45" />
+          <div className="h-2 w-12 rounded-full bg-[#02a5e7]/45" />
           <div className="h-2 w-9 rounded-full bg-[#e0a973]/60" />
           <div className="h-2 w-14 rounded-full bg-white/20" />
         </div>
@@ -164,7 +164,7 @@ function CapabilityVisual({ id }: { id: string }) {
             transition={{ duration: 2.8, delay: i * 0.18, repeat: Infinity, ease: "easeInOut" }}
             className={cn(
               "w-3 rounded-t-sm",
-              i === 3 ? "bg-[#9db8c9]" : "bg-white/22"
+              i === 3 ? "bg-[#02a5e7]" : "bg-white/22"
             )}
           />
         ))}
@@ -185,7 +185,7 @@ function CapabilityVisual({ id }: { id: string }) {
                 repeat: Infinity,
                 ease: "linear",
               }}
-              className="absolute top-0 h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#9db8c9] to-transparent"
+              className="absolute top-0 h-full w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#02a5e7] to-transparent"
             />
           </div>
         ))}
@@ -203,7 +203,7 @@ function CapabilityVisual({ id }: { id: string }) {
           transition={{ duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
           className={cn(
             "absolute h-10 w-10 rounded-full border",
-            i === 1 ? "border-[#9db8c9] bg-[#9db8c9]/18" : "border-white/25 bg-white/[0.04]"
+            i === 1 ? "border-[#02a5e7] bg-[#02a5e7]/18" : "border-white/25 bg-white/[0.04]"
           )}
         />
       ))}
@@ -317,12 +317,12 @@ export function PossibilitiesMonograph() {
 
                     {/* Problem -> Solution micro-story */}
                     {extra?.problem && extra?.solution && (
-                      <div className="mt-4 space-y-2.5 border-l-2 border-[#35596e]/25 pl-3.5 text-xs leading-relaxed">
+                      <div className="mt-4 space-y-2.5 border-l-2 border-[#006b97]/25 pl-3.5 text-xs leading-relaxed">
                         <p className="text-[#686d75]">
                           <span className="font-medium text-[#141518]">Problem: </span>
                           {extra.problem}
                         </p>
-                        <p className="text-[#35596e]">
+                        <p className="text-[#006b97]">
                           <span className="font-medium text-[#141518]">Solution: </span>
                           {extra.solution}
                         </p>
@@ -333,7 +333,7 @@ export function PossibilitiesMonograph() {
                       <ul className="mt-5 space-y-1.5 border-t border-black/[0.07] pt-4 text-xs text-[#4c5158]">
                         {extra.examples.map((ex) => (
                           <li key={ex} className="flex items-center gap-2">
-                            <span className="h-1 w-1 rounded-full bg-[#35596e]" />
+                            <span className="h-1 w-1 rounded-full bg-[#006b97]" />
                             <span>{ex}</span>
                           </li>
                         ))}
@@ -345,7 +345,7 @@ export function PossibilitiesMonograph() {
                     {extra?.relatedCaseSlug ? (
                       <Link
                         href={`/case-studies/${extra.relatedCaseSlug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#35596e] transition-colors hover:text-[#141518]"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#006b97] transition-colors hover:text-[#141518]"
                       >
                         Study blueprint
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />

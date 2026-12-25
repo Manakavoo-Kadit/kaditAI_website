@@ -4,12 +4,10 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
-  motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "motion/react";
 import { CH03_COPY, CLARITY_STAGES } from "@/content/home";
 import {
@@ -20,7 +18,6 @@ import { cn } from "@/lib/utils";
 
 export function ChapterComplexityClarity() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion() ?? false;
 
   const [activeStageIdx, setActiveStageIdx] = useState(0);
@@ -31,9 +28,8 @@ export function ChapterComplexityClarity() {
     offset: ["start start", "end end"],
   });
 
-  // Buttery spring physics applied to native scroll progress
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: 95,
+    stiffness: 92,
     damping: 26,
     mass: 0.45,
   });
@@ -42,12 +38,6 @@ export function ChapterComplexityClarity() {
     const idx = v < 0.34 ? 0 : v < 0.66 ? 1 : 2;
     setActiveStageIdx((prev) => (prev === idx ? prev : idx));
   });
-
-  const { scrollYProgress: railProgress } = useScroll({
-    target: railRef,
-    offset: ["start end", "end 75%"],
-  });
-  const railScaleX = useTransform(railProgress, [0, 1], [0.1, 1]);
 
   const jumpToStage = (idx: number) => {
     const el = trackRef.current;
@@ -72,10 +62,10 @@ export function ChapterComplexityClarity() {
       aria-labelledby="ch03-heading"
       className="relative bg-[#f5f3ee] text-[#141518]"
     >
-      {/* Desktop Sticky Super-Motion Scroll Morph */}
+      {/* Desktop Sticky Optical Convergence Lens */}
       {!prefersReduced ? (
         <div ref={trackRef} className="relative hidden lg:block lg:h-[220vh]">
-          <div className="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden px-14 pt-20 pb-10">
+          <div className="sticky top-0 flex min-h-screen flex-col justify-center overflow-hidden px-14 pt-20 pb-12">
             <div className="mx-auto w-full max-w-[1440px]">
               <div className="flex items-end justify-between gap-8 pb-10">
                 <div>
@@ -85,13 +75,12 @@ export function ChapterComplexityClarity() {
                   </p>
                   <h2
                     id="ch03-heading"
-                    className="mt-3 text-[clamp(2.3rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em]"
+                    className="mt-3 text-[clamp(2.3rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#141518]"
                   >
                     {CH03_COPY.heading}
                   </h2>
                 </div>
 
-                {/* Minimal 3-step indicator */}
                 <div className="inline-flex items-center gap-1 rounded-full border border-black/12 bg-[#fdfcfa] p-1">
                   {CLARITY_STAGES.map((s, idx) => {
                     const active = idx === activeStageIdx;
@@ -117,10 +106,10 @@ export function ChapterComplexityClarity() {
 
               <ArtifactTransformDesktop progress={smoothProgress} />
 
-              <div className="mt-8 flex items-center justify-end border-t border-black/10 pt-4 text-xs lg:pr-28">
+              <div className="mt-10 flex items-center justify-end lg:pr-28">
                 <Link
                   href={CH03_COPY.ctaHref}
-                  className="group inline-flex items-center gap-1.5 font-medium text-[#006b97] transition-colors hover:text-[#141518]"
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#006b97] transition-colors hover:text-[#141518]"
                 >
                   <span>{CH03_COPY.ctaLabel}</span>
                   <ArrowRight
@@ -134,7 +123,7 @@ export function ChapterComplexityClarity() {
         </div>
       ) : null}
 
-      {/* Mobile / Tablet / Reduced-Motion clean minimal view */}
+      {/* Mobile / Tablet / Reduced-Motion clean view */}
       <div
         className={cn(
           "mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-14 lg:py-24",
@@ -148,7 +137,7 @@ export function ChapterComplexityClarity() {
           </p>
           <h2
             id={prefersReduced ? "ch03-heading" : "ch03-heading-mobile"}
-            className="text-[clamp(2rem,5vw,3.3rem)] font-normal leading-[1.04] tracking-[-0.035em]"
+            className="text-[clamp(2rem,5vw,3.3rem)] font-normal leading-[1.04] tracking-[-0.035em] text-[#141518]"
           >
             {CH03_COPY.heading}
           </h2>
@@ -183,20 +172,6 @@ export function ChapterComplexityClarity() {
 
         <div className="mt-7">
           <ArtifactTransformDiscrete stage={manualStage} />
-        </div>
-      </div>
-
-      {/* Subtle KADIT blue horizon rule leading downward */}
-      <div
-        ref={railRef}
-        aria-hidden="true"
-        className="mx-auto flex w-full max-w-[1440px] items-center justify-center px-5 py-3 sm:px-8 lg:px-14"
-      >
-        <div className="h-px w-full bg-black/10">
-          <motion.div
-            style={prefersReduced ? { scaleX: 1 } : { scaleX: railScaleX }}
-            className="h-px w-full origin-center bg-gradient-to-r from-transparent via-[#02a5e7] to-transparent"
-          />
         </div>
       </div>
     </section>

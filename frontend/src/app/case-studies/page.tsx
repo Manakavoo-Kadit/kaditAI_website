@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
         className="mx-auto max-w-[1440px] px-5 pt-36 pb-28 sm:px-8 lg:px-14 lg:pt-44"
       >
         <div className="max-w-[820px] space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#35596e]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#006b97]">
             Illustrative Engineering Blueprints
           </p>
           <h1 className="text-[clamp(2.4rem,5.2vw,4.6rem)] font-normal leading-[1.03] tracking-[-0.035em]">
@@ -48,7 +48,7 @@ export default function CaseStudiesPage() {
               <Link href={`/case-studies/${study.slug}`} className="block h-full">
                 <PointerSheenCard
                   tone="light"
-                  className="flex h-full flex-col justify-between rounded-[26px] border border-black/10 bg-[#fdfcfa] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#35596e]/40 sm:p-8"
+                  className="flex h-full flex-col justify-between rounded-[26px] border border-black/10 bg-[#fdfcfa] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#02a5e7]/50 sm:p-8"
                 >
                   <div>
                     <div data-surface="dark">
@@ -59,7 +59,9 @@ export default function CaseStudiesPage() {
                       <span>
                         {study.index} / {study.discipline}
                       </span>
-                      <span>Illustrative</span>
+                      <span className="rounded-full border border-[#02a5e7]/30 bg-[#02a5e7]/[0.06] px-2.5 py-0.5 text-[#006b97]">
+                        {study.layoutLabel}
+                      </span>
                     </div>
 
                     <h2 className="mt-3 text-2xl font-normal leading-snug tracking-[-0.025em] text-[#141518] sm:text-[28px]">
@@ -70,7 +72,7 @@ export default function CaseStudiesPage() {
                     </p>
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-4 text-sm font-medium text-[#35596e]">
+                  <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-4 text-sm font-medium text-[#006b97]">
                     <span>Read full study</span>
                     <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                   </div>

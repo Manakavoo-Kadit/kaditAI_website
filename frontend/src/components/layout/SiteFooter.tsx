@@ -132,7 +132,7 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
                 {BRAND.tagline}
               </p>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 text-[11px] text-[#b9bdc4]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5cb947]" />
+                {/* <span className="h-1.5 w-1.5 rounded-full bg-[#5cb947]" /> */}
                 <span>Service-led AI engineering · Illustrative walkthroughs</span>
               </div>
             </div>

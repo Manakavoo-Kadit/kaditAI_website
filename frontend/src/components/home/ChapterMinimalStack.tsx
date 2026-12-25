@@ -41,19 +41,21 @@ export function ChapterMinimalStack() {
       id="section-architecture"
       data-surface="dark"
       aria-labelledby="s03-heading"
-      className="relative overflow-hidden bg-[#0a0c10] text-[#f4f2ec]"
+      className="relative overflow-hidden bg-[#f5f3ee] text-[#f4f2ec]"
     >
-      {/* Gentle alabaster -> obsidian handoff */}
-      <div
-        aria-hidden="true"
-        className="h-20 w-full sm:h-24"
-        style={{
-          background:
-            "linear-gradient(180deg, #f5f3ee 0%, #dedad2 18%, #1d222b 68%, #0a0c10 100%)",
-        }}
-      />
+      {/* Seamless sculptural obsidian horizon emerging cleanly from alabaster (zero harsh line seam!) */}
+      <div className="relative overflow-hidden rounded-t-[40px] bg-[#0a0c10] sm:rounded-t-[60px]">
+        {/* Soft atmospheric blue crest glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[260px]"
+          style={{
+            background:
+              "radial-gradient(58% 90% at 50% -12%, rgba(2,165,231,0.16) 0%, rgba(10,12,16,0) 74%)",
+          }}
+        />
 
-      <div className="mx-auto max-w-[1440px] px-5 pt-16 pb-24 sm:px-8 lg:px-14 lg:pt-20 lg:pb-28">
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-24 pb-24 sm:px-8 lg:px-14 lg:pt-28 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-6 lg:col-span-5">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#02a5e7]">
@@ -158,6 +160,7 @@ export function ChapterMinimalStack() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

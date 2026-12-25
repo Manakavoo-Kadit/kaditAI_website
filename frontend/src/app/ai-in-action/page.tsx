@@ -33,7 +33,7 @@ export default function AiInActionPage() {
           </h1>
           <p className="max-w-[54ch] text-lg leading-relaxed text-[#b9bdc4]">
             Five quiet, automated visual illustrations showing how AI assists
-            everyday work. Illustrative scenarios only — no live AI services.
+            everyday work.
           </p>
         </div>
 

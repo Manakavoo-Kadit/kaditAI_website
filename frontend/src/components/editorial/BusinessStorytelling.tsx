@@ -32,7 +32,7 @@ function AnimatedScenarioStage({ scenario }: { scenario: BusinessScenario }) {
   return (
     <div className="relative z-10 flex min-h-[460px] flex-col justify-between">
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#9db8c9]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#02a5e7]">
           Scenario • {scenario.index}
         </span>
         <Badge variant="dark">{scenario.stageTag}</Badge>
@@ -58,7 +58,7 @@ function AnimatedScenarioStage({ scenario }: { scenario: BusinessScenario }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
         <Link
           href={SCENARIO_CASE_LINK[scenario.id] ?? "/case-studies"}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9db8c9] transition-colors hover:text-[#f4f2ec]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#02a5e7] transition-colors hover:text-[#f4f2ec]"
         >
           Read illustrative study
           <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -101,7 +101,7 @@ export function StickyBusinessStorytelling({
               className={cn(
                 "scroll-mt-28 rounded-[24px] border p-6 transition-all duration-300 sm:p-8",
                 isActive
-                  ? "border-[#35596e]/35 bg-[#fdfcfa] shadow-[0_14px_38px_-20px_rgba(20,21,24,0.16)]"
+                  ? "border-[#02a5e7]/45 bg-[#fdfcfa] shadow-[0_14px_38px_-20px_rgba(20,21,24,0.16)]"
                   : "border-black/10 bg-transparent hover:border-black/25"
               )}
             >
@@ -117,7 +117,7 @@ export function StickyBusinessStorytelling({
                 <span
                   className={cn(
                     "h-2 w-2 rounded-full transition-colors",
-                    isActive ? "bg-[#35596e]" : "bg-black/15"
+                    isActive ? "bg-[#02a5e7]" : "bg-black/15"
                   )}
                 />
               </button>
@@ -197,13 +197,13 @@ export function ProcessComparisonSlider() {
           <ReactCompareSliderHandle
             buttonStyle={{
               backgroundColor: "#0a0b0e",
-              border: "2px solid #9db8c9",
+              border: "2px solid #02a5e7",
               color: "#f4f2ec",
               width: 38,
               height: 38,
               boxShadow: "0 8px 24px rgba(10,11,14,0.28)",
             }}
-            linesStyle={{ backgroundColor: "#35596e", width: 2 }}
+            linesStyle={{ backgroundColor: "#02a5e7", width: 2 }}
           />
         }
         itemOne={
@@ -229,7 +229,7 @@ export function ProcessComparisonSlider() {
             data-surface="dark"
             className="flex h-full w-full flex-col justify-between bg-[#0a0b0e] p-6 text-right text-[#f4f2ec] sm:p-10"
           >
-            <span className="text-xs uppercase tracking-[0.06em] text-[#9db8c9]">
+            <span className="text-xs uppercase tracking-[0.06em] text-[#02a5e7]">
               After — Grounded & Human-Supervised
             </span>
             <div className="ml-auto max-w-sm space-y-3">

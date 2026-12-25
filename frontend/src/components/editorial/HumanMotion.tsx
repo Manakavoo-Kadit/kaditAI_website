@@ -14,9 +14,10 @@ import { cn } from "@/lib/utils";
 import { useSurfacePolarity } from "@/lib/hooks";
 
 /**
- * Dual-surface ambient cursor illumination for fine-pointer desktops.
- * Circle ring removed per user direction — smooth radial light only.
- * Never hides or replaces the native OS cursor.
+ * Interactive dual-surface background reflection field for fine-pointer desktops.
+ * No cursor circle ring; never hides native OS cursor.
+ * Reflects cursor movement directly into the website background by softly
+ * illuminating an architectural coordinate mesh + ambient #02A5E7 light pool.
  */
 export function CursorAura({
   tone,
@@ -29,12 +30,12 @@ export function CursorAura({
   const detectedSurface = useSurfacePolarity(tone ?? "light");
   const [enabled, setEnabled] = useState(false);
 
-  const rawX = useMotionValue(-400);
-  const rawY = useMotionValue(-400);
+  const rawX = useMotionValue(-600);
+  const rawY = useMotionValue(-600);
   const [cursorSurface, setCursorSurface] = useState<"dark" | "light">(tone ?? "dark");
 
-  const haloX = useSpring(rawX, { stiffness: 90, damping: 24, mass: 0.72 });
-  const haloY = useSpring(rawY, { stiffness: 90, damping: 24, mass: 0.72 });
+  const smoothX = useSpring(rawX, { stiffness: 110, damping: 26, mass: 0.55 });
+  const smoothY = useSpring(rawY, { stiffness: 110, damping: 26, mass: 0.55 });
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -57,26 +58,44 @@ export function CursorAura({
     return () => window.removeEventListener("mousemove", onMove);
   }, [prefersReduced, rawX, rawY]);
 
-  if (!enabled) return null;
-
   const isDark = (cursorSurface ?? detectedSurface) === "dark";
 
+  const glowBg = useMotionTemplate`radial-gradient(540px circle at ${smoothX}px ${smoothY}px, ${
+    isDark ? "rgba(2,165,231,0.13)" : "rgba(2,165,231,0.085)"
+  } 0%, ${
+    isDark ? "rgba(2,165,231,0.035)" : "rgba(2,165,231,0.025)"
+  } 38%, transparent 72%)`;
+
+  const gridMask = useMotionTemplate`radial-gradient(380px circle at ${smoothX}px ${smoothY}px, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.38) 42%, transparent 74%)`;
+
+  if (!enabled) return null;
+
   return (
-    <motion.div
+    <div
       aria-hidden="true"
       data-testid="cursor-aura"
-      className={cn(
-        "pointer-events-none fixed top-0 left-0 z-[2] h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-[background] duration-500",
-        className
-      )}
-      style={{
-        x: haloX,
-        y: haloY,
-        background: isDark
-          ? "radial-gradient(circle, rgba(2,165,231,0.13) 0%, rgba(2,165,231,0.03) 42%, transparent 72%)"
-          : "radial-gradient(circle, rgba(2,165,231,0.08) 0%, rgba(20,21,24,0.02) 44%, transparent 72%)",
-      }}
-    />
+      className={cn("pointer-events-none fixed inset-0 z-[1] overflow-hidden", className)}
+    >
+      {/* Layer 1: Soft ambient light reflection pool on page surface */}
+      <motion.div
+        style={{ background: glowBg }}
+        className="absolute inset-0 transition-opacity duration-300"
+      />
+
+      {/* Layer 2: Revealed architectural blueprint grid & dot intersections */}
+      <motion.div
+        style={{
+          WebkitMaskImage: gridMask,
+          maskImage: gridMask,
+          backgroundImage: isDark
+            ? "radial-gradient(circle, rgba(2,165,231,0.42) 1px, transparent 1px), linear-gradient(to right, rgba(244,242,236,0.065) 1px, transparent 1px), linear-gradient(to bottom, rgba(244,242,236,0.065) 1px, transparent 1px)"
+            : "radial-gradient(circle, rgba(0,107,151,0.28) 1px, transparent 1px), linear-gradient(to right, rgba(20,21,24,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,21,24,0.055) 1px, transparent 1px)",
+          backgroundSize: "48px 48px, 48px 48px, 48px 48px",
+          backgroundPosition: "0 0, 0 0, 0 0",
+        }}
+        className="absolute inset-0"
+      />
+    </div>
   );
 }
 

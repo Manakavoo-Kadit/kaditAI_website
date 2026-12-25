@@ -91,7 +91,7 @@ export default function ContactPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#35596e]"
+                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#006b97]"
                   />
                 </label>
 
@@ -104,7 +104,7 @@ export default function ContactPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#35596e]"
+                    className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#006b97]"
                   />
                 </label>
               </div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#35596e]"
+                  className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#006b97]"
                 />
               </label>
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full resize-none rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#35596e]"
+                  className="w-full resize-none rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#006b97]"
                 />
               </label>
 
@@ -167,7 +167,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-full bg-[#141518] px-8 py-3.5 text-sm font-medium text-[#f5f3ee] transition-colors hover:bg-[#35596e] disabled:opacity-50 cursor-pointer"
+                    className="rounded-full bg-[#141518] px-8 py-3.5 text-sm font-medium text-[#f5f3ee] transition-colors hover:bg-[#006b97] disabled:opacity-50 cursor-pointer"
                   >
                     {submitting ? "Sending…" : CONTACT_COPY.submit}
                   </button>
