@@ -38,28 +38,28 @@ export default function AiInActionPage() {
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">
-          <BreathReveal delay={0.04} className="md:col-span-2">
-            <div id="agent" className="scroll-mt-28">
+          <BreathReveal delay={0.04} className="min-w-0 md:col-span-2">
+            <div id="agent" className="min-w-0 scroll-mt-28">
               <AgentMotionDemo />
             </div>
           </BreathReveal>
-          <BreathReveal delay={0.08}>
-            <div id="knowledge" className="scroll-mt-28">
+          <BreathReveal delay={0.08} className="min-w-0">
+            <div id="knowledge" className="min-w-0 scroll-mt-28">
               <KnowledgeMotionDemo />
             </div>
           </BreathReveal>
-          <BreathReveal delay={0.12}>
-            <div id="document" className="scroll-mt-28">
+          <BreathReveal delay={0.12} className="min-w-0">
+            <div id="document" className="min-w-0 scroll-mt-28">
               <DocumentMotionDemo />
             </div>
           </BreathReveal>
-          <BreathReveal delay={0.16}>
-            <div id="conversation" className="scroll-mt-28">
+          <BreathReveal delay={0.16} className="min-w-0">
+            <div id="conversation" className="min-w-0 scroll-mt-28">
               <ConversationMotionDemo />
             </div>
           </BreathReveal>
-          <BreathReveal delay={0.2}>
-            <div id="decision" className="scroll-mt-28">
+          <BreathReveal delay={0.2} className="min-w-0">
+            <div id="decision" className="min-w-0 scroll-mt-28">
               <DecisionMotionDemo />
             </div>
           </BreathReveal>

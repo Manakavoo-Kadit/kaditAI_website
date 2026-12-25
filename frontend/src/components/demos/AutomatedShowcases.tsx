@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AnimatedBeam } from "@/components/magicui/animated-beam";
+import { ScaledDesktopStage } from "@/components/visual/ScaledDesktopStage";
 import { cn } from "@/lib/utils";
 
 /**
@@ -56,7 +57,7 @@ function ShowcaseFrame({
     <article
       data-surface="dark"
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1015] text-[#f4f2ec]",
+        "group relative flex w-full min-w-0 flex-col overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#0d1015] text-[#f4f2ec]",
         className
       )}
     >
@@ -64,7 +65,7 @@ function ShowcaseFrame({
 
       <div
         className={cn(
-          "relative flex min-h-[290px] flex-1 items-center justify-center overflow-hidden p-7 sm:min-h-[340px] sm:p-10",
+          "relative flex min-h-[240px] flex-1 items-center justify-center overflow-hidden p-4 sm:min-h-[340px] sm:p-8 lg:p-10",
           stageClassName
         )}
       >
@@ -136,11 +137,13 @@ export function KnowledgeMotionDemo() {
       caption="Multi-turn follow-ups grounded directly to exact document passages"
       paused={paused}
       onTogglePause={() => setPaused((p) => !p)}
-      stageClassName="min-h-[340px] sm:min-h-[380px]"
+      stageClassName="min-h-[260px] sm:min-h-[360px]"
     >
-      <div className="grid w-full max-w-[540px] gap-5 sm:grid-cols-12 sm:items-center">
-        {/* 3-turn conversation thread */}
-        <div className="flex flex-col gap-2.5 sm:col-span-7">
+      <div className="mx-auto w-full max-w-[540px]">
+        <ScaledDesktopStage designWidth={540} minHeight={270}>
+          <div className="grid w-[540px] grid-cols-12 items-center gap-5">
+            {/* 3-turn conversation thread */}
+            <div className="col-span-7 flex flex-col gap-2.5">
           <div className="mb-1 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.08em] text-[#868c96]">
             <span>Follow-up thread</span>
             <span className="text-[#9db8c9]">Turn {activeSection + 1} / 3</span>
@@ -180,7 +183,7 @@ export function KnowledgeMotionDemo() {
         </div>
 
         {/* Live grounded handbook excerpts */}
-        <div className="relative space-y-2 rounded-2xl border border-white/10 bg-[#12161d] p-4 sm:col-span-5">
+        <div className="relative col-span-5 space-y-2 rounded-2xl border border-white/10 bg-[#12161d] p-4">
           <p className="mb-2 font-mono text-[9px] uppercase tracking-[0.08em] text-[#868c96]">
             Sample handbook
           </p>
@@ -236,6 +239,8 @@ export function KnowledgeMotionDemo() {
           )}
         </div>
       </div>
+        </ScaledDesktopStage>
+      </div>
     </ShowcaseFrame>
   );
 }
@@ -261,9 +266,11 @@ export function DocumentMotionDemo() {
       caption="Scans layout, cross-checks arithmetic, and flags exceptions for review"
       paused={paused}
       onTogglePause={() => setPaused((p) => !p)}
-      stageClassName="min-h-[340px] sm:min-h-[380px]"
+      stageClassName="min-h-[240px] sm:min-h-[360px]"
     >
-      <div className="flex w-full max-w-[500px] flex-col items-center gap-6 sm:flex-row sm:justify-center">
+      <div className="mx-auto w-full max-w-[500px]">
+        <ScaledDesktopStage designWidth={500} minHeight={252}>
+          <div className="flex w-[500px] flex-row items-center justify-center gap-6 py-1.5">
         {/* Crisp vector invoice with animated bounding boxes */}
         <div className="relative h-[240px] w-[186px] shrink-0 overflow-hidden rounded-xl border border-black/15 bg-[#f7f5f0] p-4 text-[#141518] shadow-[0_24px_55px_-16px_rgba(0,0,0,0.65)]">
           {/* Header box */}
@@ -385,6 +392,8 @@ export function DocumentMotionDemo() {
           </AnimatePresence>
         </div>
       </div>
+        </ScaledDesktopStage>
+      </div>
     </ShowcaseFrame>
   );
 }
@@ -461,8 +470,8 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
       paused={paused}
       onTogglePause={() => setPaused((p) => !p)}
       stageClassName={cn(
-        "flex-col gap-6",
-        compact ? "min-h-[340px] sm:min-h-[380px]" : "min-h-[380px] sm:min-h-[430px]"
+        "flex-col gap-5 sm:gap-6",
+        compact ? "min-h-[260px] sm:min-h-[380px]" : "min-h-[260px] sm:min-h-[430px]"
       )}
     >
       {/* Subtle live orchestration status header */}
@@ -500,11 +509,13 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
 
-      {/* Desktop Multi-Lane AnimatedBeam Graph */}
-      <div
-        ref={containerRef}
-        className="relative hidden w-full max-w-[920px] items-center justify-between gap-4 py-6 md:flex"
-      >
+      {/* Exact horizontal Multi-Lane AnimatedBeam Graph scaled proportionally across ALL screens */}
+      <div className="mx-auto w-full max-w-[920px]">
+        <ScaledDesktopStage designWidth={920} minHeight={240}>
+          <div
+            ref={containerRef}
+            className="relative flex w-[920px] items-center justify-between gap-4 py-6"
+          >
         {/* Column 1: Intake */}
         <motion.div
           ref={intakeRef}
@@ -718,33 +729,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
           duration={1.6}
         />
       </div>
-
-      {/* Mobile Clean Vertical Choreography */}
-      <div className="relative z-10 w-full space-y-2.5 md:hidden">
-        {[
-          { label: "Request received", detail: "Order #4829", done: step >= 0 },
-          { label: "Planner routes intent", detail: "3 parallel checks", done: step >= 1 },
-          { label: "Policy · Order · Risk", detail: "Executed concurrently", done: step >= 2 },
-          { label: "Human oversight gate", detail: step >= 5 ? "Approved" : "Paused for review", done: step >= 4 },
-          { label: "Logged resolution", detail: "Auditable trail", done: step >= 5 },
-        ].map((row, idx) => (
-          <motion.div
-            key={row.label}
-            animate={{
-              borderColor:
-                idx === 3 && step === 4
-                  ? "rgba(224,169,115,0.65)"
-                  : row.done
-                    ? "rgba(157,184,201,0.4)"
-                    : "rgba(255,255,255,0.08)",
-              opacity: row.done ? 1 : 0.4,
-            }}
-            className="flex items-center justify-between rounded-xl border bg-[#12161d] px-4 py-3 text-xs"
-          >
-            <span className="font-medium text-[#f4f2ec]">{row.label}</span>
-            <span className="text-[#868c96]">{row.detail}</span>
-          </motion.div>
-        ))}
+        </ScaledDesktopStage>
       </div>
 
       {/* Quiet step progress dots */}

@@ -117,7 +117,7 @@ export function ChapterMinimalStack() {
                     onClick={() => setActiveIdx(idx)}
                     style={{ width: layer.width }}
                     className={cn(
-                      "flex items-center justify-between rounded-2xl border px-5 py-4 text-left transition-all duration-300 cursor-pointer",
+                      "flex min-w-[228px] items-center justify-between rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 cursor-pointer sm:min-w-0 sm:px-5 sm:py-4",
                       active
                         ? "border-[#02a5e7]/75 bg-[#0c1824]"
                         : "border-white/10 bg-white/[0.025] hover:border-white/25"

@@ -9,6 +9,7 @@ import { BRAND, ENTRY_COPY } from "@/content/site-data";
 import { useCanUseWebGL } from "@/lib/hooks";
 import { MagneticWrap } from "@/components/editorial/HumanMotion";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { CookiePreferencesButton } from "@/components/layout/CookieConsent";
 
 const MeshGradientShader = dynamic(
   () =>
@@ -154,6 +155,13 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
                         </Link>
                       </li>
                     ))}
+                    {col.heading === "Company" && (
+                      <li>
+                        <CookiePreferencesButton className="transition-colors hover:text-[#02a5e7]">
+                          Cookie preferences
+                        </CookiePreferencesButton>
+                      </li>
+                    )}
                   </ul>
                 </div>
               ))}

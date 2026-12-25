@@ -22,6 +22,7 @@ const PRIMARY_LINKS = [
   { label: "Work", href: "/case-studies" },
   { label: "Capabilities", href: "/possibilities" },
   { label: "AI in Action", href: "/ai-in-action" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export function SiteHeader({
@@ -70,7 +71,7 @@ export function SiteHeader({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-10 md:flex"
+            className="hidden items-center gap-6 md:flex lg:gap-10"
           >
             {PRIMARY_LINKS.map((link) => {
               const active =

@@ -3,20 +3,21 @@
 import React from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, Check, FileText, ShieldCheck, UserCheck } from "lucide-react";
+import { ScaledDesktopStage } from "@/components/visual/ScaledDesktopStage";
 import type { WhatIfId } from "@/content/home";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 function PolicyUI({ staticMode }: { staticMode: boolean }) {
   const sheets = [
-    { top: "14%", left: "6%", rot: -8, active: false },
-    { top: "48%", left: "10%", rot: 6, active: false },
-    { top: "20%", left: "58%", rot: 7, active: false },
-    { top: "26%", left: "26%", rot: 0, active: true },
+    { top: "10%", left: "2%", rot: -7, active: false },
+    { top: "46%", left: "6%", rot: 5, active: false },
+    { top: "16%", left: "48%", rot: 6, active: false },
+    { top: "24%", left: "24%", rot: 0, active: true },
   ];
 
   return (
-    <div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-10">
+    <div className="relative flex h-full w-full flex-col justify-between p-5 sm:p-8 lg:p-10">
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-[#686d75]">
         <span>Retrieval</span>
         <span className="text-[#02a5e7]">Cited</span>
@@ -148,13 +149,16 @@ function InvoiceUI({ staticMode }: { staticMode: boolean }) {
 
 function HandoffUI({ staticMode }: { staticMode: boolean }) {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between p-7 sm:p-10">
+    <div className="relative flex h-full w-full flex-col justify-between p-5 sm:p-8 lg:p-10">
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em] text-[#686d75]">
         <span>Routing</span>
         <span className="text-[#5cb947]">Human-first</span>
       </div>
 
-      <div className="my-auto grid grid-cols-12 items-center gap-2">
+      {/* Exact desktop horizontal Bézier routing graph scaled cleanly on narrow screens */}
+      <div className="my-auto mx-auto w-full max-w-[500px]">
+        <ScaledDesktopStage designWidth={500} minHeight={176}>
+          <div className="grid w-[500px] grid-cols-12 items-center gap-2 py-2">
         <motion.div
           initial={staticMode ? { opacity: 1 } : { opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -233,6 +237,8 @@ function HandoffUI({ staticMode }: { staticMode: boolean }) {
           </motion.div>
         </div>
       </div>
+        </ScaledDesktopStage>
+      </div>
     </div>
   );
 }
@@ -291,7 +297,7 @@ export function WhatIfStageVisual({ activeId }: { activeId: WhatIfId }) {
   return (
     <div
       data-surface="dark"
-      className="relative h-[380px] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0d1118] sm:h-[420px]"
+      className="relative h-[320px] w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0d1118] sm:h-[380px] lg:h-[420px]"
     >
       <div
         aria-hidden="true"

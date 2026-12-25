@@ -60,15 +60,20 @@ export function AnimatedBeam({
       const rectA = fromRef.current.getBoundingClientRect();
       const rectB = toRef.current.getBoundingClientRect();
 
+      const offsetW = containerRef.current.offsetWidth;
+      const offsetH = containerRef.current.offsetHeight;
+      const scaleX = containerRect.width > 0 ? offsetW / containerRect.width : 1;
+      const scaleY = containerRect.height > 0 ? offsetH / containerRect.height : 1;
+
       setSvgDimensions({
-        width: containerRect.width,
-        height: containerRect.height,
+        width: offsetW,
+        height: offsetH,
       });
 
-      const startX = rectA.left - containerRect.left + rectA.width / 2;
-      const startY = rectA.top - containerRect.top + rectA.height / 2;
-      const endX = rectB.left - containerRect.left + rectB.width / 2;
-      const endY = rectB.top - containerRect.top + rectB.height / 2;
+      const startX = (rectA.left - containerRect.left + rectA.width / 2) * scaleX;
+      const startY = (rectA.top - containerRect.top + rectA.height / 2) * scaleY;
+      const endX = (rectB.left - containerRect.left + rectB.width / 2) * scaleX;
+      const endY = (rectB.top - containerRect.top + rectB.height / 2) * scaleY;
       const controlY = startY - curvature;
 
       setPathD(

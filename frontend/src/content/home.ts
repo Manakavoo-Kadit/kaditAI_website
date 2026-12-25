@@ -70,7 +70,7 @@ export const CLARITY_STAGES: ClarityStage[] = [
 
 export interface MinimalArtifact {
   id: string;
-  type: "Email" | "PDF" | "Sheet" | "Call" | "Policy";
+  type: "Email" | "PDF" | "Sheet" | "Call" | "Policy" | "Ticket";
   code: string;
   chip: string;
   status: "blue" | "amber" | "green";
@@ -84,7 +84,7 @@ export const CLARITY_ARTIFACTS: MinimalArtifact[] = [
     id: "email",
     type: "Email",
     code: "#4109",
-    chip: "Delay notice",
+    chip: "Delay",
     status: "blue",
     fanX: 165,
     fanY: 36,
@@ -94,7 +94,7 @@ export const CLARITY_ARTIFACTS: MinimalArtifact[] = [
     id: "pdf",
     type: "PDF",
     code: "INV-2088",
-    chip: "PO missing",
+    chip: "No PO",
     status: "amber",
     fanX: 85,
     fanY: -18,
@@ -124,11 +124,21 @@ export const CLARITY_ARTIFACTS: MinimalArtifact[] = [
     id: "policy",
     type: "Policy",
     code: "SLA §4.2",
-    chip: "Gate > $250",
+    chip: "> $250",
     status: "green",
     fanX: -165,
     fanY: 34,
     fanRotate: 15,
+  },
+  {
+    id: "ticket",
+    type: "Ticket",
+    code: "SR-892",
+    chip: "Tier 2",
+    status: "blue",
+    fanX: 40,
+    fanY: -26,
+    fanRotate: -10,
   },
 ];
 
