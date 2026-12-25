@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import React from "react";
+import { HomeExperience } from "@/components/editorial/HomeExperience";
 
 export default function HomePage() {
-  redirect("/playground");
+  return <HomeExperience />;
 }

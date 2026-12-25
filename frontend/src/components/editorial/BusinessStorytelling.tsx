@@ -83,12 +83,8 @@ export function StickyBusinessStorytelling({
 
               <div className="mt-6">
                 <Link
-                  href={
-                    scenario.targetDemoId
-                      ? `/playground/demos#${scenario.targetDemoId}`
-                      : "/playground/concept-a#closing"
-                  }
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#3b627a] transition-colors hover:text-[#111418]"
+                  href={scenario.targetDemoId ? "/experience" : "/contact"}
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#35596e] transition-colors hover:text-[#141518]"
                 >
                   <span>{scenario.actionLabel}</span>
                   <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
@@ -155,12 +151,8 @@ export function StickyBusinessStorytelling({
                 Conceptual diagram — not live client data
               </span>
               <Link
-                href={
-                  active.targetDemoId
-                    ? `/playground/demos#${active.targetDemoId}`
-                    : "/playground/concept-a#closing"
-                }
-                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.08em] text-[#f4f3ef] transition-colors hover:text-[#8baec4]"
+                href={active.targetDemoId ? "/experience" : "/contact"}
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.08em] text-[#f4f3ef] transition-colors hover:text-[#9db8c9]"
               >
                 Open
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />

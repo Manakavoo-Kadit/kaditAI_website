@@ -9,17 +9,17 @@ import { useCanUseWebGL } from "@/lib/hooks";
 
 const ThreeSlabPrism = dynamic(() => import("./ThreeSlabPrism"), {
   ssr: false,
-  loading: () => <StaticPoster variant="prism" label="Loading 3D…" />,
+  loading: () => <StaticPoster variant="prism" />,
 });
 
 const BasReliefSurface = dynamic(() => import("./BasReliefSurface"), {
   ssr: false,
-  loading: () => <StaticPoster variant="relief" label="Loading 3D…" />,
+  loading: () => <StaticPoster variant="relief" />,
 });
 
 const ShaderField = dynamic(() => import("./ShaderField"), {
   ssr: false,
-  loading: () => <StaticPoster variant="shader" label="Loading shader…" />,
+  loading: () => <StaticPoster variant="shader" />,
 });
 
 class SceneErrorBoundary extends React.Component<

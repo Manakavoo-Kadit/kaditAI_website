@@ -1,7 +1,7 @@
 # KADIT.ai — Design Decisions Log
 
-> Status: **Phase C architecture complete — awaiting user approval to begin Phase D (Design Playground).**
-> Last updated: 2026-12-24
+> Status: **Concept B selected — complete public website built and verified locally.**
+> Last updated: 2026-12-25
 > Source content: [`docs/content.md`](content.md) (extracted verbatim from `KADIT_Website_Content.docx`)
 
 ---
@@ -54,18 +54,14 @@
 
 ---
 
-## 4. Open Decisions Intentionally Deferred
+## 4. Phase E Public Website Decisions (User Feedback Applied 2026-12-25)
 
-### To Decide Visually in Phase D (Design Playground)
-- Final **3D motif**: Three-Slab Glass Prism vs. Bas-Relief Stone Surface (plus whether Shader Field is used on transitions/secondary bands).
-- Final **typography pairing**: `Instrument Sans + IBM Plex Mono` vs. `Geist + Geist Mono`.
-- Final **overlay menu composition**: Lusion-inspired 3-card modular stack vs. expansive full-bleed typographic index.
-- Final **AI Possibilities explorer**: Numbered `MorphingDialog` index vs. spatial `OrbitingCircles` ring explorer (or toggleable both).
-- Final **composed direction**: Concept A (*Refractive Precision*), Concept B (*Monolithic Relief*), or an approved hybrid.
-- Whether optional **CC0 Poly Haven 1K HDRI / `brushed_concrete_04`** materially improves refraction/texture over pure Drei `<Lightformer>` panels (0 KB).
-
-### Optional Reference Checks (Pending Chrome Remote Debugging)
-- Targeted visual inspection of `igloo.inc`, `tribe.ai`, and `faculty.ai` — skipped cleanly in Phase C because Chrome `DevToolsActivePort` was unavailable. Can be run anytime Chrome remote debugging is active.
+- **Selected Visual Direction:** **Concept B — *Monolithic Relief*** (full-bleed dark basalt `Bas-Relief` hero flowing through a calm `Shader Field` atmospheric seam into warm alabaster plaster `#f5f3ee` reading pages).
+- **Typography:** **`Geist` + `Geist Mono`** (SIL OFL 1.1, self-hosted via `next/font/google`).
+- **Navigation:** Luxury minimalist fixed single-row top bar (`KADIT.ai`, quiet inline links on desktop, `Bring us a challenge` pill, and `Menu` pill opening the expansive full-bleed dark overlay; auto-inverting ink over dark vs. light bands).
+- **Home Page Density & Human Tone:** Intentionally less text, higher emotional resonance — stripped robotic monospace/eyebrow clutter. Added ambient desktop cursor halo (`CursorAura`), magnetic CTA pulls (`MagneticWrap`), scroll-linked hero depth (`useScroll`/`useTransform`), hairline top scroll progress thread, and gentle breathing reveals (`BreathReveal`).
+- **Experience AI Pivot (Automated Visual Demonstrations):** Replaced dense text-heavy interactive form demos with **5 serene, looping, automated visual motion demonstrations** (`Knowledge`, `Document`, `Agent`, `Conversation`, `Decision`) requiring zero UI interaction, with accessible Play/Pause toggle, `prefers-reduced-motion` static snapshot, and quiet `Simulated demonstration` caption.
+- **Public Routes Built:** `/`, `/discover`, `/possibilities`, `/applications`, `/experience`, `/technology`, `/careers`, `/contact`, `/privacy` (plus custom `not-found.tsx`). Previous `/playground/*` routes remain temporarily available for reference and should be removed before final release (Phase I).
 
 ### Launch Blockers / Pre-Publish Approvals (Phases G & I)
 - Internal approval of all public-facing copy and actual engineering capability claims in `docs/content.md`.

@@ -2,55 +2,34 @@
 
 @theme inline {
   /* Dark obsidian surfaces */
-  --color-obsidian-950: #090b0e;
-  --color-obsidian-900: #0f1216;
-  --color-obsidian-800: #171c22;
+  --color-obsidian-950: #0a0b0e;
+  --color-obsidian-900: #111318;
+  --color-obsidian-800: #181c22;
 
-  /* Light alabaster/plaster surfaces */
-  --color-alabaster-50: #f7f6f2;
-  --color-alabaster-100: #eeede8;
-  --color-paper: #ffffff;
+  /* Warm human alabaster / limestone plaster surfaces */
+  --color-alabaster-50: #f5f3ee;
+  --color-alabaster-100: #ece9e1;
+  --color-paper: #fdfcfa;
 
   /* Inks */
-  --color-ink-light-primary: #111418;
-  --color-ink-light-secondary: #4a525d;
-  --color-ink-light-muted: #636c78;
-  --color-ink-dark-primary: #f4f3ef;
-  --color-ink-dark-secondary: #b2b8c0;
-  --color-ink-dark-muted: #848d98;
+  --color-ink-light-primary: #141518;
+  --color-ink-light-secondary: #4c5158;
+  --color-ink-light-muted: #686d75;
+  --color-ink-dark-primary: #f4f2ec;
+  --color-ink-dark-secondary: #b9bdc4;
+  --color-ink-dark-muted: #868c96;
 
-  /* Restrained cool mineral accent */
-  --color-mineral-dark: #8baec4;
-  --color-mineral-light: #3b627a;
+  /* Soft mineral accent (warm-cool calm slate) */
+  --color-mineral-dark: #9db8c9;
+  --color-mineral-light: #35596e;
 
-  /* Semantic simulation states */
-  --color-review-light: #8a4b16;
-  --color-review-dark: #e0a973;
-  --color-ok-light: #235d47;
-  --color-ok-dark: #7ec2a4;
-  --color-error-light: #8e2b2b;
-  --color-error-dark: #e58b8b;
-
-  /* Fonts (swapped via [data-font] attribute in playground) */
   --font-sans: var(--font-active-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-active-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --font-active-sans: var(--font-instrument-sans);
-  --font-active-mono: var(--font-ibm-plex-mono);
-
-  --border-light-subtle: rgba(17, 20, 24, 0.1);
-  --border-light-strong: rgba(17, 20, 24, 0.22);
-  --border-dark-subtle: rgba(244, 243, 239, 0.12);
-  --border-dark-strong: rgba(244, 243, 239, 0.24);
-  --mineral-tint-light: rgba(59, 98, 122, 0.08);
-  --mineral-tint-dark: rgba(139, 174, 196, 0.14);
-}
-
-[data-font="instrument"] {
-  --font-active-sans: var(--font-instrument-sans);
-  --font-active-mono: var(--font-ibm-plex-mono);
+  --font-active-sans: var(--font-geist-sans);
+  --font-active-mono: var(--font-geist-mono);
 }
 
 [data-font="geist"] {
@@ -58,10 +37,15 @@
   --font-active-mono: var(--font-geist-mono);
 }
 
+[data-font="instrument"] {
+  --font-active-sans: var(--font-instrument-sans);
+  --font-active-mono: var(--font-ibm-plex-mono);
+}
+
 html {
   scroll-behavior: smooth;
-  background-color: #f7f6f2;
-  color: #111418;
+  background-color: #f5f3ee;
+  color: #141518;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,31 +56,29 @@ html {
 
 body {
   font-family: var(--font-active-sans), ui-sans-serif, system-ui, sans-serif;
-  background-color: #f7f6f2;
-  color: #111418;
+  background-color: #f5f3ee;
+  color: #141518;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Crisp WCAG 2.2 AA focus rings */
 :focus-visible {
-  outline: 2px solid #3b627a;
+  outline: 2px solid #35596e;
   outline-offset: 3px;
 }
 
 [data-surface="dark"] :focus-visible {
-  outline-color: #8baec4;
+  outline-color: #9db8c9;
 }
 
-/* Subtle CSS-only plaster/film grain (0 KB external asset) */
+/* Tactile subtle plaster film grain */
 .kadit-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.03;
   pointer-events: none;
 }
 
-/* Magic UI OrbitingCircles keyframes */
 @keyframes orbit {
   0% {
     transform: rotate(calc(var(--angle) * 1deg))
@@ -127,24 +109,14 @@ body {
   transition-duration: 0.001ms !important;
 }
 
-/* Smooth hairline scroll indicator */
-.editorial-rule {
-  border-color: var(--border-light-subtle);
-}
-
-.editorial-rule-dark {
-  border-color: var(--border-dark-subtle);
-}
-
-/* Skip link */
 .skip-link {
   position: fixed;
   top: 12px;
   left: 12px;
   z-index: 100;
   transform: translateY(-160%);
-  background: #090b0e;
-  color: #f4f3ef;
+  background: #0a0b0e;
+  color: #f4f2ec;
   padding: 10px 16px;
   border-radius: 9999px;
   font-size: 13px;

@@ -1,25 +1,7 @@
 import type { Metadata } from "next";
-import {
-  Instrument_Sans,
-  IBM_Plex_Mono,
-  Geist,
-  Geist_Mono,
-} from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import "./globals.css";
-
-const instrumentSans = Instrument_Sans({
-  subsets: ["latin"],
-  variable: "--font-instrument-sans",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-});
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -33,10 +15,24 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+// Retained solely so existing /playground comparisons remain functional
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "KADIT.ai — Design Playground (Phase D)",
+  title: "KADIT.ai — Intelligence, engineered for what’s next.",
   description:
-    "Isolated Phase D visual design playground for evaluating KADIT.ai editorial concepts, 3D motifs, typography pairings, and interactive simulations.",
+    "KADIT is an AI engineering and innovation partner. We explore emerging technologies, design intelligent systems and apply AI to the challenges that matter to your business.",
 };
 
 export default function RootLayout({
@@ -47,8 +43,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-font="instrument"
-      className={`${instrumentSans.variable} ${ibmPlexMono.variable} ${geistSans.variable} ${geistMono.variable}`}
+      data-font="geist"
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased">
         <a href="#main-content" className="skip-link">
