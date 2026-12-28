@@ -175,3 +175,56 @@ button,
 .skip-link:focus {
   transform: translateY(0);
 }
+
+/* Ensure @bprogress/next route bar sits cleanly above fixed header & scroll thread */
+.bprogress .bar {
+  z-index: 70 !important;
+}
+
+@keyframes kadit-redirect-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.kadit-redirect-bar {
+  animation: kadit-redirect-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kadit-redirect-bar {
+    width: 100%;
+    animation: none;
+  }
+}
+
+@keyframes kadit-route-in {
+  from {
+    opacity: 0.92;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kadit-route-enter {
+  animation: kadit-route-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Pre-paint zero-flash guards for the architectural opening shutter */
+html[data-kadit-intro="skip"] .kadit-intro-root,
+html[data-kadit-intro="done"] .kadit-intro-root {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kadit-route-enter {
+    animation: none;
+  }
+  .kadit-intro-root {
+    display: none !important;
+  }
+}

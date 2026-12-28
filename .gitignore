@@ -11,8 +11,6 @@ build/
 dist/
 
 # Environment / Secrets
-.env
-.env.*
 !.env.example
 
 # Debug / Logs / Testing
@@ -24,7 +22,6 @@ test-results/
 # OS / Editor
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/
 *.swp
 
@@ -41,3 +38,4 @@ __pycache__/
 # Cloudflare local tooling
 .wrangler/
 .open-next/
+config.bat

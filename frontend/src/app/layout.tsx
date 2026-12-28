@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { PageIntroLoader } from "@/components/layout/PageIntroLoader";
+import { RouteProgress } from "@/components/layout/RouteProgress";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,14 +51,23 @@ export default function RootLayout({
     <html
       lang="en"
       data-font="geist"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var s=window.sessionStorage.getItem('kadit_intro_seen')==='1';document.documentElement.dataset.kaditIntro=(r||s)?'skip':'play';}catch(e){document.documentElement.dataset.kaditIntro='skip';}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <MotionConfig reducedMotion="user">
-          {children}
+          <PageIntroLoader />
+          <RouteProgress>{children}</RouteProgress>
           <CookieConsent />
         </MotionConfig>
       </body>
