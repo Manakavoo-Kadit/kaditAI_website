@@ -58,9 +58,8 @@ export function ChapterMinimalStack() {
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-24 pb-24 sm:px-8 lg:px-14 lg:pt-28 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-6 lg:col-span-5">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#02a5e7]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-              03 · Architecture
+            <p className="text-xs font-medium tracking-[0.01em] text-[#02a5e7]">
+              Architecture
             </p>
             <h2
               id="s03-heading"
@@ -71,8 +70,8 @@ export function ChapterMinimalStack() {
               Disciplined inside.
             </h2>
 
-            {/* Stepped monochrome/blue cross-cutting legend */}
-            <div className="flex flex-wrap gap-5 pt-2 font-mono text-[10px] uppercase tracking-[0.09em] text-[#868c96]">
+            {/* Cross-cutting guardrails legend */}
+            <div className="flex flex-wrap gap-5 pt-2 text-xs text-[#868c96]">
               <span className="inline-flex items-center gap-2 text-[#d2d5da]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
                 Security
@@ -117,14 +116,14 @@ export function ChapterMinimalStack() {
                     onClick={() => setActiveIdx(idx)}
                     style={{ width: layer.width }}
                     className={cn(
-                      "flex min-w-[228px] items-center justify-between rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 cursor-pointer sm:min-w-0 sm:px-5 sm:py-4",
+                      "flex min-w-[228px] items-center justify-between rounded-2xl border px-4 py-3.5 text-left transition-[border-color,background-color] duration-300 cursor-pointer sm:min-w-0 sm:px-5 sm:py-4",
                       active
                         ? "border-[#02a5e7]/75 bg-[#0c1824]"
                         : "border-white/10 bg-white/[0.025] hover:border-white/25"
                     )}
                   >
                     <span className="inline-flex items-center gap-3">
-                      <span className="font-mono text-[10px] text-[#686d75]">
+                      <span className="font-mono text-[10px] tabular-nums text-[#686d75]">
                         {layer.index}
                       </span>
                       <span
@@ -138,7 +137,7 @@ export function ChapterMinimalStack() {
                     </span>
                     <span
                       className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-all",
+                        "h-1.5 w-1.5 rounded-full transition-[transform,background-color]",
                         active ? "scale-125 bg-[#02a5e7]" : "bg-white/20"
                       )}
                     />

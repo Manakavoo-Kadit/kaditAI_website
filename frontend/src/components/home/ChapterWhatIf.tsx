@@ -19,6 +19,7 @@ export function ChapterWhatIf() {
 
   const [activeId, setActiveId] = useState<WhatIfId>(WHAT_IF_QUESTIONS[0].id);
   const [paused, setPaused] = useState(false);
+  const [interrupted, setInterrupted] = useState(false);
   const [cycleKey, setCycleKey] = useState(0);
   const [inView, setInView] = useState(false);
 
@@ -41,9 +42,9 @@ export function ChapterWhatIf() {
     return () => io.disconnect();
   }, []);
 
-  // Auto-cycles one by one across desktop list and mobile slider
+  // Auto-cycles one by one across desktop list and mobile slider; pauses on hover, focus, manual pause, or reduced motion
   useEffect(() => {
-    if (!inView || paused || prefersReduced) return;
+    if (!inView || paused || interrupted || prefersReduced) return;
     const timer = window.setTimeout(() => {
       setActiveId((curr) => {
         const idx = WHAT_IF_QUESTIONS.findIndex((q) => q.id === curr);
@@ -52,7 +53,7 @@ export function ChapterWhatIf() {
       setCycleKey((k) => k + 1);
     }, CYCLE_MS);
     return () => window.clearTimeout(timer);
-  }, [activeId, cycleKey, inView, paused, prefersReduced]);
+  }, [activeId, cycleKey, inView, paused, interrupted, prefersReduced]);
 
   const selectQuestion = (id: WhatIfId) => {
     setActiveId(id);
@@ -90,14 +91,21 @@ export function ChapterWhatIf() {
       id="chapter-what-if"
       data-surface="dark"
       aria-labelledby="ch02-heading"
+      onMouseEnter={() => setInterrupted(true)}
+      onMouseLeave={() => setInterrupted(false)}
+      onFocusCapture={() => setInterrupted(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setInterrupted(false);
+        }
+      }}
       className="relative overflow-x-clip bg-[#080a0f] text-[#f4f2ec]"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-20 pb-20 sm:px-8 lg:px-14 lg:pt-28 lg:pb-24">
         <div className="flex items-end justify-between gap-6">
-          <div className="space-y-3">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#02a5e7]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-              {CH02_COPY.eyebrow}
+          <div className="space-y-2.5">
+            <p className="text-xs font-medium tracking-[0.01em] text-[#02a5e7]">
+              What if
             </p>
             <h2
               id="ch02-heading"
@@ -135,12 +143,11 @@ export function ChapterWhatIf() {
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-2"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.1em]">
-                  <span className="inline-flex items-center gap-2 text-[#02a5e7]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-                    {active.index} · {active.tag}
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-[#02a5e7]">
+                    {active.tag}
                   </span>
-                  <span className="text-[#868c96]">
+                  <span className="font-mono text-[11px] tabular-nums text-[#868c96]">
                     {active.index} / 0{WHAT_IF_QUESTIONS.length}
                   </span>
                 </div>
@@ -150,7 +157,7 @@ export function ChapterWhatIf() {
               </motion.div>
             </AnimatePresence>
 
-            {!prefersReduced && !paused && inView && (
+            {!prefersReduced && !paused && !interrupted && inView && (
               <motion.span
                 key={`mobile-progress-${active.id}-${cycleKey}`}
                 aria-hidden="true"
@@ -181,7 +188,7 @@ export function ChapterWhatIf() {
                     aria-label={`Show ${q.tag}`}
                     onClick={() => selectQuestion(q.id)}
                     className={cn(
-                      "h-1.5 rounded-full transition-all duration-300 cursor-pointer",
+                      "h-1.5 rounded-full transition-[width,background-color] duration-300 cursor-pointer",
                       selected ? "w-7 bg-[#02a5e7]" : "w-2 bg-white/25 hover:bg-white/45"
                     )}
                   />
@@ -234,23 +241,17 @@ export function ChapterWhatIf() {
                     selected ? "text-[#f4f2ec]" : "text-[#6f7580] hover:text-[#c7cbd2]"
                   )}
                 >
-                  <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.1em]">
-                    <span
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-colors",
-                        selected ? ACCENT_BG : "bg-white/20"
-                      )}
-                    />
-                    <span className={selected ? ACCENT_TEXT : ""}>
-                      {q.index} · {q.tag}
+                  <div className="flex items-center gap-2 text-xs font-medium">
+                    <span className={cn("tabular-nums", selected ? ACCENT_TEXT : "text-[#6f7580]")}>
+                      {q.tag}
                     </span>
                   </div>
 
-                  <p className="mt-2.5 text-[clamp(1.15rem,1.8vw,1.45rem)] font-normal leading-snug tracking-[-0.02em]">
+                  <p className="mt-2 text-[clamp(1.15rem,1.8vw,1.45rem)] font-normal leading-snug tracking-[-0.02em]">
                     {q.question}
                   </p>
 
-                  {selected && !prefersReduced && !paused && inView && (
+                  {selected && !prefersReduced && !paused && !interrupted && inView && (
                     <motion.span
                       key={`${q.id}-${cycleKey}`}
                       aria-hidden="true"

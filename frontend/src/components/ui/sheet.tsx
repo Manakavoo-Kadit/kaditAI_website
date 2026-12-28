@@ -41,7 +41,7 @@ function SheetContent({
       <SheetOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-0 z-50 flex flex-col outline-none",
+          "fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain outline-none",
           className
         )}
         {...props}

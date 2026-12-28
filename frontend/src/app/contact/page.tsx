@@ -88,6 +88,9 @@ export default function ContactPage() {
                   </span>
                   <input
                     type="text"
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Siva Balaji…"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -101,6 +104,10 @@ export default function ContactPage() {
                   </span>
                   <input
                     type="email"
+                    name="email"
+                    autoComplete="email"
+                    spellCheck={false}
+                    placeholder="abc@company.com…"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -115,6 +122,9 @@ export default function ContactPage() {
                 </span>
                 <input
                   type="text"
+                  name="company"
+                  autoComplete="organization"
+                  placeholder="Acme Logistics…"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#141518] transition-colors focus:border-[#006b97]"
@@ -126,7 +136,10 @@ export default function ContactPage() {
                   {CONTACT_COPY.fields.message}
                 </span>
                 <textarea
+                  name="message"
                   rows={5}
+                  autoComplete="off"
+                  placeholder="Tell us the workflow or problem you want to improve…"
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -135,7 +148,7 @@ export default function ContactPage() {
               </label>
 
               {fieldError && (
-                <p role="alert" className="text-sm text-[#8e2b2b]">
+                <p role="alert" aria-live="polite" className="text-sm text-[#8e2b2b]">
                   {fieldError}
                 </p>
               )}
@@ -143,6 +156,7 @@ export default function ContactPage() {
               {status === "unconfigured" && (
                 <p
                   role="status"
+                  aria-live="polite"
                   className="rounded-xl border border-[#8a4b16]/25 bg-[#fdf4ec] px-4 py-3 text-sm text-[#8a4b16]"
                 >
                   This enquiry form is validated and ready, but no live delivery
@@ -151,13 +165,13 @@ export default function ContactPage() {
               )}
 
               {status === "error" && (
-                <p role="alert" className="text-sm text-[#8e2b2b]">
+                <p role="alert" aria-live="polite" className="text-sm text-[#8e2b2b]">
                   {CONTACT_COPY.error}
                 </p>
               )}
 
               {status === "success" && (
-                <p role="status" className="text-sm text-[#235d47]">
+                <p role="status" aria-live="polite" className="text-sm text-[#235d47]">
                   {CONTACT_COPY.success}
                 </p>
               )}

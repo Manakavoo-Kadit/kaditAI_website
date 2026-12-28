@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { MotionConfig } from "motion/react";
 import { CookieConsent } from "@/components/layout/CookieConsent";
@@ -29,6 +29,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-ibm-plex-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#080a0f",
+};
 
 export const metadata: Metadata = {
   title: "KADIT.ai — Intelligence, engineered for what’s next.",

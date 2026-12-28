@@ -27,3 +27,17 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Python cache (local skill scripts)
+__pycache__/
+*.pyc
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Local AI agent skills (restore via uipro init / skills-lock.json)
+.agents/
+
+# Cloudflare local tooling
+.wrangler/
+.open-next/

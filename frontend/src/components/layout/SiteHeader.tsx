@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   Sheet,
@@ -50,7 +50,7 @@ export function SiteHeader({
       <TopScrollThread dark={isDark} />
       <header
         className={cn(
-          "fixed top-0 right-0 left-0 z-40 transition-all duration-300",
+          "fixed top-0 right-0 left-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300",
           scrolled
             ? isDark
               ? "border-b border-white/10 bg-[#080a0f]/75 backdrop-blur-xl"
@@ -61,6 +61,7 @@ export function SiteHeader({
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
           <Link
             href="/"
+            translate="no"
             className={cn(
               "text-[15px] font-semibold tracking-[0.04em] transition-colors duration-300",
               isDark ? "text-[#f4f2ec]" : "text-[#141518]"
@@ -96,7 +97,7 @@ export function SiteHeader({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute -bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full",
+                        "absolute right-0 -bottom-1.5 left-0 h-px",
                         isDark ? "bg-[#02a5e7]" : "bg-[#006b97]"
                       )}
                     />
@@ -110,7 +111,7 @@ export function SiteHeader({
             <Link
               href="/contact"
               className={cn(
-                "hidden items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.02em] transition-all duration-300 sm:inline-flex",
+                "hidden items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.02em] transition-colors duration-300 sm:inline-flex",
                 isDark
                   ? "bg-[#f4f2ec] text-[#080a0f] hover:bg-[#02a5e7] hover:text-[#080a0f]"
                   : "bg-[#141518] text-[#f5f3ee] hover:bg-[#006b97]"
@@ -124,22 +125,15 @@ export function SiteHeader({
                 <button
                   type="button"
                   aria-expanded={open}
-                  aria-label="Open full navigation menu"
+                  aria-label="Open navigation menu"
                   className={cn(
-                    "inline-flex h-9 items-center gap-2 rounded-full border px-4 text-[12px] font-medium tracking-[0.03em] transition-colors duration-300 cursor-pointer",
+                    "inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-300 cursor-pointer",
                     isDark
-                      ? "border-white/20 text-[#f4f2ec] hover:border-white/45"
-                      : "border-black/15 text-[#141518] hover:border-black/40"
+                      ? "border-white/20 text-[#f4f2ec] hover:border-[#02a5e7] hover:text-[#02a5e7]"
+                      : "border-black/15 text-[#141518] hover:border-[#006b97] hover:text-[#006b97]"
                   )}
                 >
-                  <span>Menu</span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "h-1.5 w-1.5 rounded-full",
-                      isDark ? "bg-[#02a5e7]" : "bg-[#006b97]"
-                    )}
-                  />
+                  <Menu className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </button>
               </SheetTrigger>
 
@@ -164,13 +158,10 @@ export function SiteHeader({
                   <SheetClose asChild>
                     <button
                       type="button"
-                      className="inline-flex h-9 items-center gap-2 rounded-full border border-white/25 px-4 text-[12px] tracking-[0.03em] text-[#f4f2ec] transition-colors hover:border-[#02a5e7] cursor-pointer"
+                      aria-label="Close navigation menu"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-[#f4f2ec] transition-colors hover:border-[#02a5e7] hover:text-[#02a5e7] cursor-pointer"
                     >
-                      Close
-                      <span
-                        aria-hidden="true"
-                        className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]"
-                      />
+                      <X className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </button>
                   </SheetClose>
                 </div>
@@ -207,7 +198,8 @@ export function SiteHeader({
                                 {item.label}
                               </span>
                               <ArrowUpRight
-                                className="h-5 w-5 text-[#868c96] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#02a5e7]"
+                                aria-hidden="true"
+                                className="h-5 w-5 text-[#868c96] transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#02a5e7]"
                                 strokeWidth={1.5}
                               />
                             </Link>

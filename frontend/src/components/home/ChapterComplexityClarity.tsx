@@ -75,13 +75,12 @@ export function ChapterComplexityClarity() {
             <div className="mx-auto w-full max-w-[1440px]">
               <div className="flex flex-col items-start justify-between gap-5 pb-8 sm:flex-row sm:items-end lg:pb-10">
                 <div>
-                  <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#006b97]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-                    {CH03_COPY.eyebrow}
+                  <p className="text-xs font-medium tracking-[0.01em] text-[#006b97]">
+                    Complexity to clarity
                   </p>
                   <h2
                     id="ch03-heading"
-                    className="mt-3 text-[clamp(2rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#141518]"
+                    className="mt-2.5 text-[clamp(2rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#141518]"
                   >
                     {CH03_COPY.heading}
                   </h2>
@@ -97,13 +96,13 @@ export function ChapterComplexityClarity() {
                         onClick={() => jumpToStage(idx)}
                         aria-current={active ? "step" : undefined}
                         className={cn(
-                          "rounded-full px-3 py-1.5 text-[11px] font-medium transition-all cursor-pointer sm:px-4 sm:text-xs",
+                          "rounded-full px-3 py-1.5 text-[11px] font-medium tabular-nums transition-colors cursor-pointer sm:px-4 sm:text-xs",
                           active
                             ? "bg-[#141518] text-[#f5f3ee]"
                             : "text-[#4c5158] hover:text-[#141518]"
                         )}
                       >
-                        {s.index} · {s.label}
+                        {s.index} {s.label}
                       </button>
                     );
                   })}
@@ -136,13 +135,12 @@ export function ChapterComplexityClarity() {
         <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 lg:px-14 lg:py-24">
           <div className="flex flex-col items-start justify-between gap-5 pb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#006b97]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-                {CH03_COPY.eyebrow}
+              <p className="text-xs font-medium tracking-[0.01em] text-[#006b97]">
+                Complexity to clarity
               </p>
               <h2
                 id="ch03-heading"
-                className="mt-3 text-[clamp(2rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#141518]"
+                className="mt-2.5 text-[clamp(2rem,4.4vw,3.75rem)] font-normal leading-[1.03] tracking-[-0.035em] text-[#141518]"
               >
                 {CH03_COPY.heading}
               </h2>
@@ -155,13 +153,13 @@ export function ChapterComplexityClarity() {
                   type="button"
                   onClick={() => jumpToStage(idx)}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    "rounded-full px-3.5 py-1.5 text-xs font-medium tabular-nums transition-colors cursor-pointer",
                     activeStageIdx === idx
                       ? "bg-[#141518] text-[#f5f3ee]"
                       : "text-[#4c5158] hover:text-[#141518]"
                   )}
                 >
-                  {s.index} · {s.label}
+                  {s.index} {s.label}
                 </button>
               ))}
             </div>

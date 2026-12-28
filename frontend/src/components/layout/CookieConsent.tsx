@@ -153,7 +153,7 @@ export function CookieConsent() {
               duration: prefersReduced ? 0.1 : 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="fixed inset-x-0 bottom-0 z-50 rounded-none border-t border-black/15 bg-[#fdfcfa] text-[#141518] shadow-[0_-18px_48px_-20px_rgba(8,10,15,0.28)]"
+            className="fixed inset-x-0 bottom-0 z-50 rounded-none border-t border-black/15 bg-[#fdfcfa] pb-[env(safe-area-inset-bottom)] text-[#141518] shadow-[0_-18px_48px_-20px_rgba(8,10,15,0.28)]"
           >
             <div className="mx-auto flex max-w-[1440px] flex-col gap-3.5 px-5 py-4 sm:gap-5 sm:px-8 sm:py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-14">
               <div className="max-w-[68ch] space-y-1 sm:space-y-1.5">
@@ -207,7 +207,7 @@ export function CookieConsent() {
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#080a0f]/55 backdrop-blur-sm transition-opacity" />
           <DialogPrimitive.Content
             data-surface="light"
-            className="fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-none border border-black/20 bg-[#fdfcfa] p-6 text-[#141518] shadow-[0_32px_96px_-24px_rgba(8,10,15,0.45)] outline-none sm:p-8"
+            className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] max-w-[560px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-none border border-black/20 bg-[#fdfcfa] p-6 text-[#141518] shadow-[0_32px_96px_-24px_rgba(8,10,15,0.45)] outline-none sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>

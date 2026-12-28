@@ -20,11 +20,7 @@ export function ChapterMinimalClosing() {
       className="bg-[#f5f3ee] text-[#141518]"
     >
       <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-14 lg:py-32">
-        <div className="max-w-[780px] space-y-5">
-          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#006b97]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
-            04 · KADIT.ai
-          </p>
+        <div className="max-w-[780px] space-y-4">
           <h2
             id="s04-heading"
             className="text-[clamp(2rem,4.6vw,3.9rem)] font-normal leading-[1.06] tracking-[-0.035em] text-[#141518]"
@@ -47,9 +43,8 @@ export function ChapterMinimalClosing() {
                 href={p.href}
                 className="group flex flex-col justify-between gap-8 border-b border-black/10 pb-8 transition-colors hover:border-[#006b97]"
               >
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.09em] text-[#686d75] transition-colors group-hover:text-[#006b97]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-black/20 transition-colors group-hover:bg-[#02a5e7]" />
-                  {p.index} · {p.label}
+                <span className="text-xs font-medium text-[#686d75] transition-colors group-hover:text-[#006b97]">
+                  {p.label}
                 </span>
 
                 <div className="flex items-end justify-between">
@@ -57,7 +52,8 @@ export function ChapterMinimalClosing() {
                     {p.title}
                   </span>
                   <ArrowUpRight
-                    className="h-5 w-5 text-[#686d75] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#006b97]"
+                    aria-hidden="true"
+                    className="h-5 w-5 text-[#686d75] transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#006b97]"
                     strokeWidth={1.6}
                   />
                 </div>

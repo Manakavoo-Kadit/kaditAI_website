@@ -132,10 +132,10 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
               <p className="max-w-[30ch] text-sm leading-relaxed text-[#b9bdc4]">
                 {BRAND.tagline}
               </p>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 text-[11px] text-[#b9bdc4]">
-                {/* <span className="h-1.5 w-1.5 rounded-full bg-[#5cb947]" /> */}
-                <span>Service-led AI engineering · Illustrative walkthroughs</span>
-              </div>
+              <p className="max-w-[30ch] text-xs leading-relaxed text-[#868c96]">
+                Service-led AI engineering. All walkthroughs on this site are
+                illustrative.
+              </p>
             </div>
 
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8">
@@ -172,6 +172,7 @@ export function SiteFooter({ showInvite = true }: { showInvite?: boolean }) {
           <div className="relative border-t border-white/10 pt-8 pb-4 text-center select-none">
             <p
               aria-label="KADIT.ai"
+              translate="no"
               className="bg-clip-text text-[clamp(4rem,18vw,17.5rem)] font-medium leading-[0.82] tracking-[-0.055em] text-transparent transition-[background] duration-300"
               style={{
                 backgroundImage: `radial-gradient(42% 96% at ${mousePos.x}% ${mousePos.y}%, #f4f2ec 0%, #02a5e7 32%, rgba(2,165,231,0.38) 58%, rgba(244,242,236,0.14) 84%, rgba(244,242,236,0.08) 100%)`,

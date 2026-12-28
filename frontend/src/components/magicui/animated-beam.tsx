@@ -33,11 +33,11 @@ export function AnimatedBeam({
   toRef,
   curvature = 0,
   reverse = false,
-  pathColor = "rgba(244, 243, 239, 0.16)",
+  pathColor = "rgba(244, 242, 236, 0.16)",
   pathWidth = 1.5,
   pathOpacity = 1,
-  gradientStartColor = "#8baec4",
-  gradientStopColor = "#f4f3ef",
+  gradientStartColor = "#02a5e7",
+  gradientStopColor = "#f4f2ec",
   delay = 0,
   duration = 2.8,
   active = true,
@@ -110,7 +110,7 @@ export function AnimatedBeam({
     >
       <path
         d={pathD}
-        stroke={active ? "rgba(139,174,196,0.4)" : pathColor}
+        stroke={active ? "rgba(2,165,231,0.4)" : pathColor}
         strokeWidth={pathWidth}
         strokeOpacity={pathOpacity}
         strokeLinecap="round"

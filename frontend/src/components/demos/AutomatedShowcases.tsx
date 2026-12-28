@@ -146,7 +146,7 @@ export function KnowledgeMotionDemo() {
             <div className="col-span-7 flex flex-col gap-2.5">
           <div className="mb-1 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.08em] text-[#868c96]">
             <span>Follow-up thread</span>
-            <span className="text-[#9db8c9]">Turn {activeSection + 1} / 3</span>
+            <span className="text-[#02a5e7]">Turn {activeSection + 1} / 3</span>
           </div>
 
           {KNOWLEDGE_TURNS.slice(0, visibleTurns).map((turn, idx) => {
@@ -160,7 +160,7 @@ export function KnowledgeMotionDemo() {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-1.5"
               >
-                <div className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm border border-[#9db8c9]/35 bg-[#9db8c9]/[0.14] px-3 py-1.5 text-[11px] text-[#edf4f8]">
+                <div className="ml-auto w-fit max-w-[92%] rounded-2xl rounded-br-sm border border-[#02a5e7]/35 bg-[#02a5e7]/[0.14] px-3 py-1.5 text-[11px] text-[#edf4f8]">
                   {turn.q}
                 </div>
                 {answerReady && (
@@ -171,8 +171,8 @@ export function KnowledgeMotionDemo() {
                     className="w-fit max-w-[95%] rounded-2xl rounded-bl-sm border border-white/10 bg-[#151a22] px-3 py-2 text-[11px] leading-relaxed text-[#e5e3dd]"
                   >
                     <p>{turn.a}</p>
-                    <span className="mt-1 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.06em] text-[#9db8c9]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#9db8c9]" />
+                    <span className="mt-1 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.06em] text-[#02a5e7]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#02a5e7]" />
                       {turn.sectionLabel}
                     </span>
                   </motion.div>
@@ -194,10 +194,10 @@ export function KnowledgeMotionDemo() {
                 key={t.sectionLabel}
                 animate={{
                   borderColor: cited
-                    ? "rgba(157,184,201,0.6)"
+                    ? "rgba(2,165,231,0.6)"
                     : "rgba(255,255,255,0.06)",
                   backgroundColor: cited
-                    ? "rgba(157,184,201,0.16)"
+                    ? "rgba(2,165,231,0.16)"
                     : "rgba(255,255,255,0.02)",
                 }}
                 transition={{ duration: 0.4 }}
@@ -206,7 +206,7 @@ export function KnowledgeMotionDemo() {
                 <p
                   className={cn(
                     "font-mono text-[9px] uppercase tracking-[0.06em]",
-                    cited ? "text-[#9db8c9]" : "text-[#686d75]"
+                    cited ? "text-[#02a5e7]" : "text-[#686d75]"
                   )}
                 >
                   {t.sectionLabel}
@@ -221,7 +221,7 @@ export function KnowledgeMotionDemo() {
                   <div
                     className={cn(
                       "h-1.5 w-3/4 rounded-full",
-                      cited ? "bg-[#9db8c9]/75" : "bg-white/10"
+                      cited ? "bg-[#02a5e7]/75" : "bg-white/10"
                     )}
                   />
                 </div>
@@ -234,7 +234,7 @@ export function KnowledgeMotionDemo() {
               initial={{ top: "14%", opacity: 0 }}
               animate={{ top: "86%", opacity: [0, 0.9, 0] }}
               transition={{ duration: 1.2, ease: "easeInOut" }}
-              className="pointer-events-none absolute right-2 left-2 h-px bg-gradient-to-r from-transparent via-[#9db8c9] to-transparent"
+              className="pointer-events-none absolute right-2 left-2 h-px bg-gradient-to-r from-transparent via-[#02a5e7] to-transparent"
             />
           )}
         </div>
@@ -279,13 +279,13 @@ export function DocumentMotionDemo() {
               <div className="h-2 w-16 rounded-full bg-[#141518]/75" />
               <div className="mt-1.5 h-1.5 w-11 rounded-full bg-[#141518]/25" />
             </div>
-            <span className="font-mono text-[8px] text-[#35596e]">#2041</span>
+            <span className="font-mono text-[8px] text-[#006b97]">#2041</span>
           </div>
 
           {/* Bounding box: Vendor */}
           <motion.div
             animate={{ opacity: step >= 1 ? 1 : 0 }}
-            className="absolute top-3 left-2.5 h-9 w-[108px] rounded border border-[#35596e] bg-[#35596e]/12"
+            className="absolute top-3 left-2.5 h-9 w-[108px] rounded border border-[#006b97] bg-[#006b97]/12"
           />
 
           {/* Line items */}
@@ -304,8 +304,8 @@ export function DocumentMotionDemo() {
           <div className="mt-5 space-y-1 text-[9px] font-mono">
             <motion.div
               animate={{
-                borderColor: step >= 2 ? "rgba(53,89,110,0.85)" : "rgba(0,0,0,0)",
-                backgroundColor: step >= 2 ? "rgba(53,89,110,0.12)" : "rgba(0,0,0,0)",
+                borderColor: step >= 2 ? "rgba(0,107,151,0.85)" : "rgba(0,0,0,0)",
+                backgroundColor: step >= 2 ? "rgba(0,107,151,0.12)" : "rgba(0,0,0,0)",
               }}
               className="flex justify-between rounded border px-1.5 py-0.5 text-[#4c5158]"
             >
@@ -315,7 +315,7 @@ export function DocumentMotionDemo() {
             <motion.div
               animate={{
                 borderColor: step >= 3 ? "rgba(180,100,30,0.85)" : "rgba(0,0,0,0)",
-                backgroundColor: step >= 3 ? "rgba(224,169,115,0.28)" : "rgba(0,0,0,0)",
+                backgroundColor: step >= 3 ? "rgba(248,159,27,0.28)" : "rgba(0,0,0,0)",
               }}
               className="flex justify-between rounded border px-1.5 py-0.5 font-medium text-[#8a4b16]"
             >
@@ -333,7 +333,7 @@ export function DocumentMotionDemo() {
             <motion.div
               animate={{ top: ["-4%", "98%"] }}
               transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-              className="pointer-events-none absolute right-0 left-0 h-8 bg-gradient-to-b from-transparent via-[#35596e]/18 to-[#35596e]/70"
+              className="pointer-events-none absolute right-0 left-0 h-8 bg-gradient-to-b from-transparent via-[#006b97]/18 to-[#006b97]/70"
             />
           )}
         </div>
@@ -350,9 +350,9 @@ export function DocumentMotionDemo() {
                 className={cn(
                   "flex items-center justify-between rounded-xl border px-3.5 py-2 text-xs",
                   visible && f.flagged
-                    ? "border-[#e0a973]/55 bg-[#e0a973]/[0.14] text-[#f0caa3]"
+                    ? "border-[#f89f1b]/55 bg-[#f89f1b]/[0.14] text-[#f0caa3]"
                     : visible
-                      ? "border-[#9db8c9]/35 bg-[#151a22] text-[#f4f2ec]"
+                      ? "border-[#02a5e7]/35 bg-[#151a22] text-[#f4f2ec]"
                       : "border-white/[0.08] bg-[#11151b] text-[#868c96]"
                 )}
               >
@@ -379,7 +379,7 @@ export function DocumentMotionDemo() {
               className={cn(
                 "mt-1 rounded-xl border px-3.5 py-2.5 font-mono text-[10px]",
                 step >= 4
-                  ? "border-[#e0a973]/50 bg-[#e0a973]/[0.12] text-[#f4d7b8]"
+                  ? "border-[#f89f1b]/50 bg-[#f89f1b]/[0.12] text-[#f4d7b8]"
                   : "border-white/10 bg-[#0f1318] text-[#868c96]"
               )}
             >
@@ -481,10 +481,10 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
             className={cn(
               "h-2 w-2 rounded-full transition-colors duration-300",
               step === 5
-                ? "bg-[#7ec2a4]"
+                ? "bg-[#5cb947]"
                 : step === 4
-                  ? "bg-[#e0a973]"
-                  : "bg-[#9db8c9]"
+                  ? "bg-[#f89f1b]"
+                  : "bg-[#02a5e7]"
             )}
           />
           <span className="font-medium text-[#f4f2ec]">{beat.label}</span>
@@ -498,10 +498,10 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
             className={cn(
               "rounded-full border px-2.5 py-0.5 transition-colors",
               step === 5
-                ? "border-[#7ec2a4]/40 text-[#7ec2a4]"
+                ? "border-[#5cb947]/40 text-[#5cb947]"
                 : step === 4
-                  ? "border-[#e0a973]/40 text-[#e0a973]"
-                  : "border-[#9db8c9]/35 text-[#9db8c9]"
+                  ? "border-[#f89f1b]/40 text-[#f89f1b]"
+                  : "border-[#02a5e7]/35 text-[#02a5e7]"
             )}
           >
             {beat.state}
@@ -520,13 +520,13 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
         <motion.div
           ref={intakeRef}
           animate={{
-            borderColor: step >= 0 ? "rgba(157,184,201,0.55)" : "rgba(255,255,255,0.12)",
+            borderColor: step >= 0 ? "rgba(2,165,231,0.55)" : "rgba(255,255,255,0.12)",
             scale: step === 0 ? 1.05 : 1,
           }}
           transition={{ duration: 0.4 }}
           className="relative z-10 flex w-[132px] flex-col items-center rounded-2xl border bg-[#12161d] px-3 py-4 text-center"
         >
-          <Inbox className="h-4 w-4 text-[#9db8c9]" strokeWidth={1.5} />
+          <Inbox className="h-4 w-4 text-[#02a5e7]" strokeWidth={1.5} />
           <span className="mt-2 text-xs font-medium text-[#f4f2ec]">Request</span>
           <span className="mt-0.5 text-[10px] text-[#868c96]">Email / Portal</span>
         </motion.div>
@@ -535,14 +535,14 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
         <motion.div
           ref={routerRef}
           animate={{
-            borderColor: step >= 1 ? "rgba(157,184,201,0.6)" : "rgba(255,255,255,0.12)",
+            borderColor: step >= 1 ? "rgba(2,165,231,0.6)" : "rgba(255,255,255,0.12)",
             backgroundColor: step === 1 ? "#17222c" : "#12161d",
             scale: step === 1 ? 1.06 : 1,
           }}
           transition={{ duration: 0.4 }}
           className="relative z-10 flex w-[142px] flex-col items-center rounded-2xl border px-3 py-4 text-center"
         >
-          <Sparkles className="h-4 w-4 text-[#9db8c9]" strokeWidth={1.5} />
+          <Sparkles className="h-4 w-4 text-[#02a5e7]" strokeWidth={1.5} />
           <span className="mt-2 text-xs font-medium text-[#f4f2ec]">Planner</span>
           <span className="mt-0.5 text-[10px] text-[#868c96]">Route & plan</span>
         </motion.div>
@@ -558,7 +558,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
                 ref={tool.ref}
                 animate={{
                   borderColor: active
-                    ? "rgba(157,184,201,0.5)"
+                    ? "rgba(2,165,231,0.5)"
                     : "rgba(255,255,255,0.1)",
                   backgroundColor: pulse ? "#16202a" : "#11151b",
                   x: active ? 0 : -4,
@@ -569,7 +569,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
                 <tool.Icon
                   className={cn(
                     "h-3.5 w-3.5 shrink-0 transition-colors",
-                    active ? "text-[#9db8c9]" : "text-[#686d75]"
+                    active ? "text-[#02a5e7]" : "text-[#686d75]"
                   )}
                   strokeWidth={1.5}
                 />
@@ -592,17 +592,17 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
           animate={{
             borderColor:
               step === 5
-                ? "rgba(126,194,164,0.65)"
+                ? "rgba(92,185,71,0.65)"
                 : step === 4
-                  ? "rgba(224,169,115,0.8)"
+                  ? "rgba(248,159,27,0.8)"
                   : step === 3
-                    ? "rgba(157,184,201,0.5)"
+                    ? "rgba(2,165,231,0.5)"
                     : "rgba(255,255,255,0.12)",
             backgroundColor:
               step === 5
-                ? "rgba(126,194,164,0.12)"
+                ? "rgba(92,185,71,0.12)"
                 : step === 4
-                  ? "rgba(224,169,115,0.12)"
+                  ? "rgba(248,159,27,0.12)"
                   : "#12161d",
             scale: step === 4 ? 1.08 : 1,
           }}
@@ -610,12 +610,12 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
           className="relative z-10 flex w-[136px] flex-col items-center rounded-2xl border px-3 py-4 text-center"
         >
           {step === 5 ? (
-            <Check className="h-4 w-4 text-[#7ec2a4]" strokeWidth={2} />
+            <Check className="h-4 w-4 text-[#5cb947]" strokeWidth={2} />
           ) : (
             <User
               className={cn(
                 "h-4 w-4",
-                step === 4 ? "text-[#e0a973]" : "text-[#b9bdc4]"
+                step === 4 ? "text-[#f89f1b]" : "text-[#b9bdc4]"
               )}
               strokeWidth={1.5}
             />
@@ -632,7 +632,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
         <motion.div
           ref={outcomeRef}
           animate={{
-            borderColor: step === 5 ? "rgba(126,194,164,0.75)" : "rgba(255,255,255,0.12)",
+            borderColor: step === 5 ? "rgba(92,185,71,0.75)" : "rgba(255,255,255,0.12)",
             backgroundColor: step === 5 ? "#12211b" : "#11151b",
             scale: step === 5 ? 1.06 : 1,
           }}
@@ -642,7 +642,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
           <span
             className={cn(
               "h-2.5 w-2.5 rounded-full transition-colors",
-              step === 5 ? "bg-[#7ec2a4]" : "bg-white/20"
+              step === 5 ? "bg-[#5cb947]" : "bg-white/20"
             )}
           />
           <span className="mt-2 text-xs font-medium text-[#f4f2ec]">Outcome</span>
@@ -724,7 +724,7 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
           toRef={outcomeRef}
           active={step >= 5}
           reducedMotion={reduce}
-          gradientStartColor="#7ec2a4"
+          gradientStartColor="#5cb947"
           gradientStopColor="#f4f2ec"
           duration={1.6}
         />
@@ -739,13 +739,13 @@ export function AgentMotionDemo({ compact = false }: { compact?: boolean }) {
             key={b.label}
             aria-hidden="true"
             className={cn(
-              "h-1 rounded-full transition-all duration-500",
+              "h-1 rounded-full transition-[width,background-color] duration-500",
               i === step
                 ? step === 5
-                  ? "w-8 bg-[#7ec2a4]"
+                  ? "w-8 bg-[#5cb947]"
                   : step === 4
-                    ? "w-8 bg-[#e0a973]"
-                    : "w-8 bg-[#9db8c9]"
+                    ? "w-8 bg-[#f89f1b]"
+                    : "w-8 bg-[#02a5e7]"
                 : i < step
                   ? "w-3 bg-white/35"
                   : "w-3 bg-white/12"
@@ -788,11 +788,11 @@ export function ConversationMotionDemo() {
               className={cn(
                 "w-fit max-w-[88%] rounded-2xl border px-4 py-2.5 text-xs leading-relaxed sm:text-[13px]",
                 b.role === "user" &&
-                  "ml-auto border-[#9db8c9]/35 bg-[#9db8c9]/[0.14] text-[#f4f2ec]",
+                  "ml-auto border-[#02a5e7]/35 bg-[#02a5e7]/[0.14] text-[#f4f2ec]",
                 b.role === "assistant" &&
                   "border-white/10 bg-[#151921] text-[#e5e3dd]",
                 b.role === "system" &&
-                  "border-[#7ec2a4]/35 bg-[#7ec2a4]/[0.12] text-[#bfe3d1]"
+                  "border-[#5cb947]/35 bg-[#5cb947]/[0.12] text-[#bfe3d1]"
               )}
             >
               {b.text}
@@ -840,7 +840,7 @@ export function DecisionMotionDemo() {
               {active.note}
             </motion.span>
           </AnimatePresence>
-          <span className="font-mono text-xs text-[#9db8c9]">
+          <span className="font-mono text-xs text-[#02a5e7]">
             {active.label}
           </span>
         </div>
@@ -854,7 +854,7 @@ export function DecisionMotionDemo() {
               className={cn(
                 "flex-1 rounded-t-xl",
                 i === 1
-                  ? "bg-gradient-to-t from-[#35596e] to-[#9db8c9]"
+                  ? "bg-gradient-to-t from-[#006b97] to-[#02a5e7]"
                   : "bg-white/14"
               )}
             />

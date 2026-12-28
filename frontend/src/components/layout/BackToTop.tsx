@@ -61,7 +61,7 @@ export function BackToTop() {
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.94 }}
           transition={{ duration: prefersReduced ? 0.08 : 0.24, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "fixed right-5 bottom-5 z-40 inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-medium tracking-[0.02em] shadow-[0_12px_32px_-10px_rgba(8,10,15,0.28)] backdrop-blur-md transition-colors duration-200 cursor-pointer sm:right-8 sm:bottom-8",
+            "fixed right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-medium tracking-[0.02em] shadow-[0_12px_32px_-10px_rgba(8,10,15,0.28)] backdrop-blur-md transition-colors duration-200 cursor-pointer sm:right-8 sm:bottom-[max(2rem,env(safe-area-inset-bottom))]",
             onDark
               ? "border-white/20 bg-[#080a0f]/80 text-[#f4f2ec] hover:border-[#02a5e7] hover:text-[#02a5e7]"
               : "border-black/15 bg-[#f5f3ee]/88 text-[#141518] hover:border-[#006b97] hover:text-[#006b97]"
